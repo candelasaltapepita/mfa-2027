@@ -1,0 +1,744 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Planificación de contenidos 2027 · Messe Frankfurt Argentina</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/d3@7/dist/d3.min.js"></script>
+<script src="data.js"></script>
+<style>
+:root {
+  --color-fg: #1d2733; --color-fg-muted: #5b6675; --color-bg: #ffffff; --color-panel: #f7f9fc; --color-border-line: #e3e8ef;
+  --color-ok: #52ae32; --color-warn: #f9b000; --color-bad: #db0720;
+  --font-anthropic-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif; --font-anthropic-serif: var(--font-anthropic-sans);
+  --cds-font-size-caption: 12px; --cds-font-size-body: 14px; --cds-font-size-heading: 18px; --cds-font-size-title: 28px; --cds-font-weight-medium: 600;
+  --cds-gap-xs: 4px; --cds-gap-sm: 8px; --cds-gap-md: 12px; --cds-gap-lg: 16px; --cds-gap-xl: 24px;
+  --cds-pad-xs: 4px; --cds-pad-sm: 8px; --cds-pad-md: 12px; --cds-pad-lg: 16px; --cds-pad-xl: 24px; --cds-radius: 12px;
+  --cds-chart-muted: #c6c6c6; --cds-chart-status-critical: #a31834; --cds-text-secondary: #5b6675;
+  --cds-surface-popover: #ffffff; --cds-border: #e3e8ef; --cds-shadow-popover: 0 10px 28px rgba(24, 58, 100, .18);
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: #eef2f7; color: var(--color-fg); font-family: var(--font-anthropic-sans); font-size: 14px; }
+#dash-root { max-width: 1320px; margin: 0 auto; padding: 24px 20px 56px; }
+.dash-select { font: inherit; font-size: 13px; padding: 7px 34px 7px 14px; appearance: none; -webkit-appearance: none; color: var(--color-fg); cursor: pointer;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23183a64' stroke-width='2'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: right 12px center; }
+.mfa-footer { text-align: center; color: var(--color-fg-muted); font-size: 12px; margin-top: 24px; }
+</style>
+<script>
+(function () {
+  const D = window.DATA, calcs = {}, draws = {}, cache = {};
+  let started = false;
+  function data(id) {
+    if (D[id]) return { status: 'ok', data: D[id], columns: Object.keys(D[id][0] || {}) };
+    if (calcs[id]) {
+      if (!(id in cache)) { const c = calcs[id]; cache[id] = c.fn(...c.inputs.map((i) => data(i).data)); }
+      return { status: 'ok', data: cache[id] };
+    }
+    return { status: 'missing', data: [] };
+  }
+  function runDraw(name) {
+    (draws[name] || []).forEach((fn) => document.querySelectorAll('[data-draw="' + name + '"]').forEach((el) => { try { fn(el); } catch (e) { console.error(name, e); } }));
+  }
+  window.dash = {
+    colors: ['#008899', '#962a86', '#db0720', '#e35a10', '#b02c62', '#183a64'],
+    data, calc: (id, o) => { calcs[id] = o; }, loader() {}, onData(fn) { fn(); },
+    draw(name, fn) {
+      if (fn) { (draws[name] = draws[name] || []).push(typeof fn === 'function' ? fn : fn.update); if (started) runDraw(name); }
+      else runDraw(name);
+    },
+    params: () => ({}), setParams() {}, resetParams() {}, setLink() {}, refresh() {},
+    _start() {
+      started = true; Object.keys(draws).forEach(runDraw);
+      let t; let w = innerWidth;
+      addEventListener('resize', () => { if (innerWidth === w) return; w = innerWidth; clearTimeout(t); t = setTimeout(() => Object.keys(draws).forEach(runDraw), 150); });
+    },
+  };
+})();
+</script>
+</head>
+<body>
+<div id="dash-root">
+<style>
+.mfa { font-family: var(--font-anthropic-sans); color: var(--color-fg); display: flex; flex-direction: column; gap: var(--cds-gap-xl); }
+.mfa h1 { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: var(--cds-font-size-title); margin: 0; }
+.mfa h2 { font-size: var(--cds-font-size-heading); font-weight: var(--cds-font-weight-medium); margin: 0; }
+.mfa .mfa-sub { color: var(--color-fg-muted); font-size: var(--cds-font-size-body); margin: var(--cds-gap-xs) 0 0; }
+.mfa .mfa-lead { font-size: var(--cds-font-size-body); margin: var(--cds-gap-sm) 0 0; max-width: 70ch; line-height: 1.5; }
+.mfa .mfa-sec { display: flex; flex-direction: column; gap: var(--cds-gap-sm); }
+.mfa .mfa-sec-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--cds-gap-sm); }
+.mfa .mfa-note { color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); margin: 0; }
+.mfa .mfa-kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: var(--cds-gap-md); }
+.mfa .mfa-card { background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: var(--cds-pad-lg); }
+.mfa .mfa-kpi-label { color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); }
+.mfa .mfa-kpi-val { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: var(--cds-font-size-title); font-variant-numeric: tabular-nums; margin-top: var(--cds-gap-xs); }
+.mfa .mfa-kpi-foot { color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); margin-top: var(--cds-gap-xs); }
+.mfa .mfa-seg-wrap { display: inline-flex; border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); overflow: hidden; }
+.mfa .mfa-seg { font: inherit; font-size: var(--cds-font-size-caption); background: transparent; color: var(--color-fg-muted); border: 0; padding: 6px 12px; cursor: pointer; }
+.mfa .mfa-seg[aria-pressed="true"] { background: var(--color-panel); color: var(--color-fg); font-weight: var(--cds-font-weight-medium); }
+.mfa .mfa-draw { position: relative; min-height: 120px; }
+.mfa .mfa-scroll { overflow-x: auto; }
+.mfa .mfa-legend { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); margin-bottom: var(--cds-gap-sm); }
+.mfa .mfa-legend span { display: inline-flex; align-items: center; gap: 6px; }
+.mfa .mfa-sw { width: 12px; height: 12px; border-radius: 3px; display: inline-block; flex: none; }
+.mfa .mfa-tip { position: absolute; pointer-events: none; z-index: 5; background: var(--cds-surface-popover); border: 1px solid var(--cds-border); box-shadow: var(--cds-shadow-popover); border-radius: var(--cds-radius); padding: 8px 10px; font-size: var(--cds-font-size-caption); max-width: 280px; line-height: 1.4; }
+.mfa .mfa-tip b { display: block; font-weight: var(--cds-font-weight-medium); margin-bottom: 2px; }
+.mfa .mfa-tip .mfa-tip-m { color: var(--cds-text-secondary); }
+.mfa svg text { font-family: var(--font-anthropic-sans); }
+.mfa table.mfa-tab { border-collapse: separate; border-spacing: 2px; font-size: var(--cds-font-size-caption); font-variant-numeric: tabular-nums; width: 100%; }
+.mfa .mfa-tab th { font-weight: var(--cds-font-weight-medium); color: var(--color-fg-muted); text-align: center; padding: 4px; white-space: nowrap; }
+.mfa .mfa-tab th:first-child, .mfa .mfa-tab td:first-child { text-align: left; white-space: nowrap; padding-right: 8px; }
+.mfa .mfa-tab td { text-align: center; padding: 6px 4px; border-radius: 4px; min-width: 44px; }
+.mfa .mfa-tab tfoot td { border-top: 1px solid var(--color-border-line); }
+.mfa .mfa-tab .mfa-sel { outline: 2px solid var(--color-fg); outline-offset: -2px; }
+.mfa .mfa-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 4px; vertical-align: middle; }
+.mfa .mfa-list { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 6px; }
+.mfa .mfa-list li { font-size: var(--cds-font-size-body); line-height: 1.45; }
+.mfa .mfa-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: var(--cds-gap-sm); }
+.mfa .mfa-acc { padding: var(--cds-pad-md); display: flex; flex-direction: column; gap: 4px; font-size: var(--cds-font-size-caption); }
+.mfa .mfa-acc h3 { margin: 0; font-size: var(--cds-font-size-body); font-weight: var(--cds-font-weight-medium); }
+.mfa .mfa-acc .mfa-chip { display: inline-flex; align-items: center; gap: 6px; font-size: var(--cds-font-size-caption); }
+.mfa .mfa-acc .mfa-m { color: var(--color-fg-muted); }
+.mfa .mfa-acc.mfa-off { opacity: .55; }
+.mfa .mfa-ctrl { display: flex; flex-wrap: wrap; gap: var(--cds-gap-sm); align-items: center; }
+.mfa .mfa-tablewrap { overflow-x: auto; }
+.mfa .mfa-agenda td, .mfa .mfa-agenda th { text-align: left !important; vertical-align: top; padding: 6px 8px; }
+.mfa .mfa-agenda td { border-radius: 0; border-bottom: 1px solid var(--color-border-line); }
+.mfa details summary { cursor: pointer; font-size: var(--cds-font-size-body); font-weight: var(--cds-font-weight-medium); }
+.mfa details p, .mfa details li { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); line-height: 1.5; }
+.mfa [data-dash-source-state=refreshing] { opacity: .5; }
+.mfa .mfa-hov { position: relative; cursor: default; }
+.mfa .mfa-hov:focus { outline: 2px solid var(--color-fg); outline-offset: 2px; }
+.mfa .mfa-pop { display: none; position: absolute; left: var(--cds-pad-lg); top: calc(100% - 8px); z-index: 6; background: var(--cds-surface-popover); border: 1px solid var(--cds-border); box-shadow: var(--cds-shadow-popover); border-radius: var(--cds-radius); padding: 8px 12px; min-width: 200px; }
+.mfa .mfa-hov:hover .mfa-pop, .mfa .mfa-hov:focus-within .mfa-pop { display: block; }
+.mfa .mfa-pop ul { margin: 0; padding: 0 0 0 16px; font-size: var(--cds-font-size-caption); line-height: 1.6; }
+.mfa .mfa-hint { color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); margin-top: var(--cds-gap-xs); text-decoration: underline dotted; text-underline-offset: 3px; }
+.mfa .mfa-pill { display: inline-flex; align-items: center; gap: 4px; align-self: flex-start; font-size: var(--cds-font-size-caption); font-weight: 700; padding: 3px 10px; border-radius: 999px; background: color-mix(in srgb, var(--cds-chart-status-critical) 16%, transparent); border: 1px solid var(--cds-chart-status-critical); color: var(--color-fg); font-variant-numeric: tabular-nums; }
+.mfa .mfa-pill.mfa-pill-ev { background: color-mix(in srgb, var(--color-fg) 10%, transparent); border-color: var(--color-fg); }
+.mfa .mfa-acr { width: 12px; height: 12px; border-radius: 3px; display: inline-block; flex: none; border: 1px solid var(--color-fg); background: repeating-linear-gradient(135deg, var(--color-fg) 0 2px, transparent 2px 5px); }
+.mfa .mfa-h3 { font-size: var(--cds-font-size-body); font-weight: var(--cds-font-weight-medium); margin: var(--cds-gap-md) 0 0; }
+.mfa .mfa-risk { display: inline-block; font-size: var(--cds-font-size-caption); font-weight: 700; padding: 2px 8px; border-radius: 999px; color: var(--color-fg); }
+.mfa .mfa-cruce { display: flex; gap: 8px; align-items: baseline; font-size: var(--cds-font-size-caption); line-height: 1.4; padding: 4px 0; border-top: 1px solid var(--color-border-line); }
+.mfa .mfa-cruce b { white-space: nowrap; }
+.mfa .mfa-two { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: var(--cds-gap-lg); }
+</style>
+
+<style>
+/* Estilo de marca Messe Frankfurt */
+.mfa { --mf-red: #db0720; --mf-red-l: #e8504b; --mf-red-d: #a31834; --mf-blue: #005ca9; --mf-blue-l: #2699d6; --mf-blue-d: #183a64; --mf-yellow: #f9b000; --mf-yellow-d: #d88210; --mf-grey: #878d91; --mf-green: #52ae32; --mf-turq: #008899; --mf-violet: #962a86; --mf-orange: #e35a10; gap: 32px; }
+.mfa #encabezado { background: var(--mf-blue-d); color: #fff; border-radius: 24px; padding: 28px 32px; background-image: radial-gradient(circle at 92% 20%, color-mix(in srgb, var(--mf-blue-l) 45%, transparent) 0, transparent 38%), radial-gradient(circle at 78% 120%, color-mix(in srgb, var(--mf-red) 35%, transparent) 0, transparent 40%); }
+.mfa #encabezado h1 { color: #fff; font-family: var(--font-anthropic-sans); font-weight: 700; font-size: 32px; letter-spacing: -0.01em; line-height: 1.15; }
+.mfa #encabezado .mfa-sub { color: rgba(255, 255, 255, .78); margin-top: 8px; }
+.mfa .mfa-kpis { gap: 14px; margin-top: -8px; }
+.mfa .mfa-card { border-radius: 18px; border: 1px solid color-mix(in srgb, var(--color-fg) 9%, transparent); box-shadow: 0 1px 2px rgba(0, 0, 0, .04), 0 10px 24px -14px rgba(24, 58, 100, .28); }
+.mfa .mfa-kpis .mfa-card { padding: 20px 22px; }
+.mfa #cuentas-con-expo { background: color-mix(in srgb, var(--mf-red) 8%, var(--color-panel)); border-color: color-mix(in srgb, var(--mf-red) 28%, transparent); }
+.mfa #cuentas-sin-expo { background: color-mix(in srgb, var(--mf-blue) 8%, var(--color-panel)); border-color: color-mix(in srgb, var(--mf-blue) 28%, transparent); }
+.mfa #mes-exigente { background: color-mix(in srgb, var(--mf-yellow) 12%, var(--color-panel)); border-color: color-mix(in srgb, var(--mf-yellow) 40%, transparent); }
+.mfa .mfa-kpis .mfa-kpi-val { font-family: var(--font-anthropic-sans); font-weight: 700; font-size: 34px; line-height: 1.1; margin: 0 0 4px; }
+.mfa #cuentas-con-expo .mfa-kpi-val { color: var(--mf-red); }
+.mfa #cuentas-sin-expo .mfa-kpi-val { color: var(--mf-blue); }
+.mfa #mes-exigente .mfa-kpi-val { color: var(--mf-yellow-d); }
+.mfa .mfa-kpis .mfa-kpi-label { color: var(--color-fg); font-size: var(--cds-font-size-body); font-weight: var(--cds-font-weight-medium); }
+.mfa .mfa-hint { text-decoration: none; display: inline-flex; align-items: center; gap: 6px; margin-top: 10px; padding: 3px 10px; border-radius: 999px; border: 1px solid color-mix(in srgb, var(--color-fg) 18%, transparent); }
+.mfa .mfa-pop { border-radius: 14px; top: calc(100% - 4px); padding: 10px 16px; }
+.mfa .mfa-sec { background: var(--color-panel); border: 1px solid color-mix(in srgb, var(--color-fg) 8%, transparent); border-radius: 24px; padding: 24px; gap: 12px; }
+.mfa .mfa-sec .mfa-card { background: var(--color-bg); }
+.mfa h2 { font-size: 20px; font-weight: 700; display: flex; align-items: center; gap: 10px; letter-spacing: -0.005em; }
+.mfa .mfa-num { display: inline-flex; align-items: center; justify-content: center; height: 26px; min-width: 38px; padding: 0 10px; border-radius: 999px; background: var(--mf-blue-d); color: #fff; font-size: 12px; font-weight: 700; letter-spacing: .04em; font-variant-numeric: tabular-nums; }
+.mfa .mfa-h3 { font-size: 16px; font-weight: 700; margin-top: 18px; padding-top: 18px; border-top: 1px dashed color-mix(in srgb, var(--color-fg) 18%, transparent); }
+.mfa .mfa-seg-wrap { border: 0; gap: 4px; padding: 4px; border-radius: 999px; background: color-mix(in srgb, var(--color-fg) 7%, transparent); }
+.mfa .mfa-seg { border-radius: 999px; padding: 7px 18px; font-weight: 600; }
+.mfa .mfa-seg[aria-pressed="true"] { background: var(--mf-blue-d); color: #fff; }
+.mfa .mfa-mes { border-radius: 999px; background-color: var(--color-bg); border: 1.5px solid var(--mf-blue-d); font-weight: 600; }
+.mfa .mfa-legend { gap: 6px; }
+.mfa .mfa-legend span { padding: 3px 10px 3px 7px; border-radius: 999px; border: 1px solid color-mix(in srgb, var(--color-fg) 12%, transparent); background: var(--color-bg); color: var(--color-fg); }
+.mfa .mfa-legend .mfa-sw, .mfa .mfa-legend .mfa-acr { width: 11px; height: 11px; border-radius: 50%; }
+.mfa .mfa-tip { border-radius: 12px; padding: 10px 12px; }
+.mfa table.mfa-tab { border-spacing: 3px; }
+.mfa .mfa-tab td { border-radius: 8px; }
+.mfa #tabla-carga td:not(:first-child) { font-weight: 600; }
+.mfa .mfa-tab .mfa-sel { outline: 2px solid var(--mf-blue-d); }
+.mfa .mfa-grid { gap: 12px; }
+.mfa .mfa-acc { padding: 16px; gap: 6px; transition: transform .15s ease, box-shadow .15s ease; }
+@media (prefers-reduced-motion: no-preference) { .mfa .mfa-acc:hover { transform: translateY(-2px); box-shadow: 0 14px 28px -16px rgba(24, 58, 100, .4); } }
+.mfa .mfa-acc h3 { font-size: 15px; font-weight: 700; }
+.mfa .mfa-acc .mfa-chip { align-self: flex-start; padding: 3px 10px 3px 6px; border-radius: 999px; background: color-mix(in srgb, var(--color-fg) 6%, transparent); }
+.mfa .mfa-acc .mfa-chip .mfa-sw, .mfa .mfa-acc .mfa-chip .mfa-acr { width: 10px; height: 10px; border-radius: 50%; }
+.mfa .mfa-pill { background: var(--mf-blue-d); color: #fff; border: 0; padding: 4px 12px; font-size: 12px; }
+.mfa .mfa-pill.mfa-pill-ev { background: transparent; color: var(--mf-red); border: 1.5px solid var(--mf-red); }
+.mfa .mfa-risk { padding: 3px 10px; }
+.mfa .mfa-agenda td { border-radius: 0; }
+.mfa #agenda .mfa-tablewrap { border-radius: 16px; border: 1px solid color-mix(in srgb, var(--color-fg) 9%, transparent); background: var(--color-bg); padding: 4px 8px; }
+.mfa .mfa-legend .mfa-fbtn { font: inherit; font-size: var(--cds-font-size-caption); display: inline-flex; align-items: center; gap: 6px; padding: 4px 12px 4px 8px; border-radius: 999px; border: 1px solid color-mix(in srgb, var(--color-fg) 16%, transparent); background: var(--color-bg); color: var(--color-fg); cursor: pointer; }
+.mfa .mfa-legend .mfa-fbtn:hover { border-color: var(--mf-blue-d); }
+.mfa .mfa-legend .mfa-fbtn[aria-pressed="false"] { opacity: .45; text-decoration: line-through; background: transparent; }
+.mfa .mfa-legend .mfa-fbtn .mfa-sw, .mfa .mfa-legend .mfa-fbtn .mfa-acr { width: 11px; height: 11px; border-radius: 50%; }
+.mfa .mfa-legend .mfa-fall { font: inherit; font-size: var(--cds-font-size-caption); font-weight: 700; padding: 4px 12px; border-radius: 999px; border: 0; background: var(--mf-blue-d); color: #fff; cursor: pointer; }
+.mfa .mfa-legend .mfa-legsep { flex-basis: 100%; height: 0; }
+.mfa #tabla-carga td:not(:first-child) { min-width: 40px; height: 22px; }
+.mfa details { background: var(--color-panel); border: 1px solid color-mix(in srgb, var(--color-fg) 8%, transparent); border-radius: 24px; padding: 16px 24px; }
+.mfa details summary { display: inline-flex; align-items: center; padding: 6px 16px; border-radius: 999px; border: 1.5px solid var(--mf-blue-d); font-size: var(--cds-font-size-caption); font-weight: 700; }
+.mfa details[open] summary { background: var(--mf-blue-d); color: #fff; margin-bottom: 8px; }
+</style>
+
+<div class="mfa">
+  <header id="encabezado">
+    <h1>Planificación de contenidos 2027</h1>
+    <p class="mfa-sub">Messe Frankfurt Argentina · 13 cuentas · exposiciones, demanda mensual, campañas y agenda pública</p>
+  </header>
+
+  <div class="mfa-kpis" id="indicadores">
+    <div class="mfa-card mfa-hov" id="cuentas-con-expo" tabindex="0">
+      <div class="mfa-kpi-val"><span data-draw="g-con" data-source="grupos" data-field="cantidad" data-where="grupo=con_expo">—</span> cuentas</div>
+      <div class="mfa-kpi-label">con expo en 2027</div>
+      <div class="mfa-hint"><b>ver</b></div>
+      <div class="mfa-pop"><ul data-draw="g-con-lista" data-source="grupos"></ul></div>
+    </div>
+    <div class="mfa-card mfa-hov" id="cuentas-sin-expo" tabindex="0">
+      <div class="mfa-kpi-val"><span data-draw="g-sin" data-source="grupos" data-field="cantidad" data-where="grupo=sin_expo">—</span> cuentas</div>
+      <div class="mfa-kpi-label">sin expo en 2027</div>
+      <div class="mfa-hint"><b>ver</b></div>
+      <div class="mfa-pop"><ul data-draw="g-sin-lista" data-source="grupos"></ul></div>
+    </div>
+    <div class="mfa-card" id="mes-exigente">
+      <div class="mfa-kpi-val" data-draw="k-mes" data-source="resumen" data-field="mes_pico" data-row="0">—</div>
+      <div class="mfa-kpi-label">Mes más exigente</div>
+      <div class="mfa-kpi-foot">Más cuentas en demanda alta (<span data-draw="k-alta" data-source="resumen" data-field="cuentas_alta_pico" data-row="0">—</span>)</div>
+    </div>
+  </div>
+
+  <section class="mfa-sec" id="linea-de-tiempo">
+    <div class="mfa-sec-head">
+      <h2><span class="mfa-num">01</span>Línea de tiempo 2027: en qué momento está cada cuenta</h2>
+      <div class="mfa-seg-wrap" role="group" aria-label="Colorear por">
+        <button class="mfa-seg" data-modo="etapa" aria-pressed="true">Etapa</button>
+        <button class="mfa-seg" data-modo="demanda" aria-pressed="false">Demanda</button>
+      </div>
+    </div>
+    <p class="mfa-note">La línea negra marca la campaña (desde un mes antes) y el bloque, los días de evento. El rayado indica acreditación activa. Tocá cada etiqueta de la leyenda para mostrarla u ocultarla. Las franjas y líneas bordó (electorales) y amarillas (comerciales) son fechas de la agenda pública. Tocá un mes para ver su detalle más abajo.</p>
+    <div class="mfa-draw" data-draw="gantt" data-source="eventos demanda ventanas agenda"></div>
+  </section>
+
+  <section class="mfa-sec" id="carga">
+    <h2><span class="mfa-num">02</span>Demanda mensual por cuenta</h2>
+    <div class="mfa-legend" aria-label="Colores de demanda"><span><i class="mfa-sw" style="background:color-mix(in srgb, #db0720 55%, transparent)"></i>Alta</span><span><i class="mfa-sw" style="background:color-mix(in srgb, #005ca9 32%, transparent)"></i>Media</span><span><i class="mfa-sw" style="background:color-mix(in srgb, #52ae32 32%, transparent)"></i>Baja</span><span>★ Mes de evento</span></div>
+    <div class="mfa-draw mfa-tablewrap" data-draw="heat" data-source="demanda"></div>
+    <h3 class="mfa-h3" id="contenidos-mes">Contenidos a producir por mes</h3>
+    <p class="mfa-note">Volumen estimado según el criterio de cada nivel de demanda (ver al pie).</p>
+    <div class="mfa-draw mfa-tablewrap" data-draw="contenidos" data-source="carga"></div>
+  </section>
+
+  <section class="mfa-sec" id="detalle-mes">
+    <div class="mfa-sec-head">
+      <h2><span class="mfa-num">03</span>Detalle del mes</h2>
+      <div class="mfa-ctrl">
+        <select class="dash-select mfa-mes" aria-label="Mes">
+          <option value="1">Enero</option><option value="2">Febrero</option><option value="3">Marzo</option><option value="4">Abril</option><option value="5">Mayo</option><option value="6">Junio</option><option value="7">Julio</option><option value="8">Agosto</option><option value="9">Septiembre</option><option value="10">Octubre</option><option value="11">Noviembre</option><option value="12">Diciembre</option>
+        </select>
+      </div>
+    </div>
+    <div class="mfa-draw" data-draw="detalle" data-source="demanda eventos ventanas carga agenda"></div>
+  </section>
+
+  <section class="mfa-sec" id="agenda">
+    <h2><span class="mfa-num">04</span>Agenda pública, fechas importantes y cruces con campañas</h2>
+    <p class="mfa-note">Fechas electorales en bordó (saturación de medios y pauta), fechas comerciales en amarillo (oportunidad o competencia por atención).</p>
+    <div>
+      <div class="mfa-tablewrap">
+        <table class="mfa-tab mfa-agenda" id="tabla-agenda" data-source="agenda" data-row-key="id">
+          <thead><tr><th data-field="nombre">Fecha pública</th><th data-field="inicio">Cuándo</th><th data-field="estado">Estado</th></tr></thead>
+          <tbody data-draw="agenda-filas"></tbody>
+        </table>
+      </div>
+      <div id="cruces">
+        <h3 class="mfa-h3">Cruces con campañas por cuenta (<span data-draw="k-cruces" data-source="resumen" data-field="cruces" data-row="0">—</span>)</h3>
+        <p class="mfa-note" style="margin-bottom:8px">Impacto alto: fecha electoral durante el evento. Impacto medio: fecha electoral durante la campaña o justo después. Oportunidad: fecha comercial que puede sumar a la campaña.</p>
+        <div class="mfa-grid" data-draw="alertas" data-source="alertas"></div>
+      </div>
+    </div>
+  </section>
+
+  <details id="criterios">
+    <summary>Criterios y supuestos del tablero</summary>
+    <p><b>Campaña:</b> arranca un mes antes del primer día de evento y termina el último día de evento.</p>
+    <p><b>Etapas por mes:</b> mes de evento = Evento; los dos meses siguientes = Post evento; los tres meses previos = Mix convocatoria expositores / visitantes; el resto = Comercialización (de esta edición o de la próxima). Año sin expo, fidelización aplica solo a Automechanika, Intersec y Tecno Fidta (edición 2028). Messe Frankfurt Argentina es institucional, con demanda media todo el año. Acreditación activa convive con la etapa del mes y por ahora aplica solo a Emitex (enero a abril).</p>
+    <p><b>Demanda:</b> Hotelga, Corporativa, CMDC y Expo EFI (solo febrero a abril) se toman tal cual del Excel. Emitex se corrió dos meses para que el pico coincida con abril. Arminera, AOG, BIEL, ExpoFerretera y Salón Moto se estimaron con el mismo patrón del Excel aplicado a su fecha 2027. Automechanika, Intersec y Tecno Fidta quedan en demanda baja. CMDC es provisoria hasta confirmar fecha.</p>
+    <p><b>Contenidos por nivel de demanda:</b></p>
+    <div class="mfa-tablewrap">
+      <table class="mfa-tab" id="tabla-niveles" data-source="niveles" data-row-key="demanda">
+        <thead><tr><th data-field="etiqueta">Nivel</th><th data-field="criterio">Criterio</th></tr></thead>
+        <tbody data-draw="niveles-filas"></tbody>
+      </table>
+    </div>
+    <p>En la carga mensual, la demanda alta se calcula con una publicación y una historia por día y el máximo de 5 videos; como es a demanda, puede variar.</p>
+    <p><b>Agenda pública:</b> las elecciones generales son el cuarto domingo de octubre por ley (24/10). PASO a confirmar (el Gobierno impulsa suspenderlas). Travel Sale, campaña electoral, veda y balotaje son estimados.</p>
+  </details>
+</div>
+
+<script>
+window.MFA = window.MFA || { modo: 'etapa', mes: null };
+window.MFA.MESES = ['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];
+window.MFA.MES_C = ['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
+window.MFA.ETAPAS = ['Comercialización','Mix convocatoria expositores / visitantes','Evento','Post evento','Año sin expo, fidelización','Institucional','A definir (fecha TBC)','OFF'];
+window.MFA.colorEtapa = (e) => {
+  const c = dash.colors || [];
+  const m = { 'Comercialización': '#008899', 'Mix convocatoria expositores / visitantes': '#962a86', 'Evento': '#db0720', 'Post evento': '#e35a10', 'Año sin expo, fidelización': '#b02c62', 'Institucional': '#183a64', 'A definir (fecha TBC)': '#c6c6c6' };
+  return m[e] || 'transparent';
+};
+window.MFA.DEM = { OFF: { l: 'OFF', c: null }, BAJA: { l: 'Baja', c: '#52ae32' }, MEDIA: { l: 'Media', c: '#005ca9' }, ALTA: { l: 'Alta', c: '#db0720' }, PICO: { l: 'Alta · evento', c: '#db0720' } };
+window.MFA.colorDem = (d, pct) => { const x = window.MFA.DEM[d]; return x && x.c ? `color-mix(in srgb, ${x.c} ${pct || (d === 'PICO' ? 55 : 32)}%, transparent)` : 'transparent'; };
+window.MFA.parse = (s) => s ? new Date(s + 'T00:00:00Z') : null;
+window.MFA.fRango = (a, b) => {
+  const A = window.MFA.parse(a), B = window.MFA.parse(b), C = window.MFA.MES_C;
+  if (!A) return 'Fecha a confirmar';
+  if (!B || +A === +B) return `${A.getUTCDate()} ${C[A.getUTCMonth()]}`;
+  if (A.getUTCMonth() === B.getUTCMonth()) return `${A.getUTCDate()}–${B.getUTCDate()} ${C[A.getUTCMonth()]}`;
+  return `${A.getUTCDate()} ${C[A.getUTCMonth()]} – ${B.getUTCDate()} ${C[B.getUTCMonth()]}`;
+};
+window.MFA.enc = (s) => String(s).replace(/%/g, '%25').replace(/&/g, '%26').replace(/=/g, '%3D');
+window.MFA.colorAgenda = (t) => (String(t).startsWith('Electoral') ? '#a31834' : '#f9b000');
+window.MFA.ok = (...ids) => { const s = ids.map((i) => dash.data(i)); if (s.some((x) => x.status === 'error' || x.status === 'missing')) return 'error'; if (s.some((x) => x.status !== 'ok' || x.data == null)) return 'loading'; return 'ok'; };
+window.MFA.fail = (el, st) => { el.replaceChildren(); const p = document.createElement('p'); p.className = 'mfa-note'; p.textContent = st === 'error' ? 'No se pudo cargar.' : '—'; el.appendChild(p); };
+</script>
+
+<script>
+dash.calc('ventanas', {
+  title: 'Ventanas de campaña 2027',
+  description: 'Cada campaña arranca un mes antes del primer día de evento y termina el último día.',
+  inputs: ['eventos'],
+  fn: (eventos) => eventos
+    .filter((e) => e.inicio && String(e.inicio).startsWith('2027'))
+    .map((e) => {
+      const inicio = new Date(e.inicio + 'T00:00:00Z');
+      const campania = new Date(inicio);
+      campania.setUTCMonth(campania.getUTCMonth() - 1);
+      return { cuenta: e.cuenta, evento: e.evento, campania_inicio: campania.toISOString().slice(0, 10), evento_inicio: e.inicio, evento_fin: e.fin };
+    }),
+});
+
+dash.calc('grupos', {
+  title: 'Cuentas con y sin expo en 2027',
+  description: 'Cuentas con exposición en 2027 y cuentas sin expo ese año (edición 2028 o cuenta institucional).',
+  inputs: ['eventos'],
+  fn: (eventos) => {
+    const con = eventos.filter((e) => e.inicio && String(e.inicio).startsWith('2027'));
+    const sin = eventos.filter((e) => e.estado === 'Institucional' || e.estado === 'Próxima edición 2028');
+    return [
+      { grupo: 'con_expo', cantidad: con.length, cuentas: con.map((e) => e.cuenta).join(' | ') },
+      { grupo: 'sin_expo', cantidad: sin.length, cuentas: sin.map((e) => e.cuenta).join(' | ') },
+    ];
+  },
+});
+
+dash.calc('carga', {
+  title: 'Carga mensual del equipo',
+  description: 'Piezas estimadas por mes según el criterio de cada nivel de demanda, cuentas en alta y fechas públicas del mes.',
+  inputs: ['demanda', 'niveles', 'agenda'],
+  fn: (demanda, niveles, agenda) => {
+    const meses = ['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];
+    const nivel = new Map(niveles.map((n) => [n.demanda, n]));
+    return meses.map((nombre, i) => {
+      const mes = i + 1;
+      const semanas = new Date(Date.UTC(2027, mes, 0)).getUTCDate() / 7;
+      let piezas = 0, videos_media = 0, videos_baja = 0, albumes = 0, alta = 0;
+      for (const d of demanda.filter((d) => +d.mes === mes)) {
+        const n = nivel.get(d.demanda);
+        if (!n) continue;
+        piezas += +n.piezas_semana * semanas;
+        videos_media += +n.videos_complejidad_media_mes;
+        videos_baja += +n.videos_complejidad_baja_mes;
+        albumes += +n.albumes_mes;
+        if (d.demanda === 'ALTA' || d.demanda === 'PICO') alta++;
+      }
+      const ini = Date.UTC(2027, i, 1), fin = Date.UTC(2027, mes, 0);
+      const fechas = agenda.filter((a) => Date.parse(a.inicio) <= fin && Date.parse(a.fin) >= ini).length;
+      return { mes, mes_nombre: nombre, piezas_feed_historias: Math.round(piezas), videos: videos_media + videos_baja, albumes, cuentas_alta: alta, fechas_publicas: fechas };
+    });
+  },
+});
+
+dash.calc('alertas', {
+  title: 'Cruces campaña / agenda pública',
+  description: 'Fechas públicas que caen dentro de una campaña, durante un evento o hasta 7 días después. Impacto alto: fecha electoral durante el evento; medio: fecha electoral en campaña o justo después; oportunidad: fecha comercial.',
+  inputs: ['ventanas', 'agenda'],
+  fn: (ventanas, agenda) => {
+    const dia = 864e5, out = [];
+    for (const v of ventanas) {
+      const c0 = Date.parse(v.campania_inicio), e0 = Date.parse(v.evento_inicio), e1 = Date.parse(v.evento_fin);
+      for (const p of agenda) {
+        const p0 = Date.parse(p.inicio), p1 = Date.parse(p.fin);
+        if (p0 <= e1 + 7 * dia && p1 >= c0) {
+          const momento = p0 > e1 ? 'después del evento' : p1 >= e0 ? 'durante el evento' : 'durante la campaña';
+          const electoral = String(p.tipo).startsWith('Electoral');
+          const impacto = !electoral ? 'Oportunidad' : momento === 'durante el evento' ? 'Alto' : 'Medio';
+          out.push({ id: v.cuenta + ' · ' + p.id, cuenta: v.cuenta, evento_inicio: v.evento_inicio, evento_fin: v.evento_fin, fecha_publica: p.nombre, corto: p.corto, tipo: p.tipo, inicio: p.inicio, fin: p.fin, momento, impacto, dias_despues: p0 > e1 ? Math.round((p0 - e1) / dia) : 0 });
+        }
+      }
+    }
+    return out;
+  },
+});
+
+dash.calc('resumen', {
+  title: 'Resumen del año',
+  description: 'Exposiciones con campaña en 2027, mes con más cuentas en demanda alta y cantidad de cruces con la agenda pública.',
+  inputs: ['carga', 'ventanas', 'alertas'],
+  fn: (carga, ventanas, alertas) => {
+    const pico = [...carga].sort((a, b) => b.cuentas_alta - a.cuentas_alta || b.piezas_feed_historias - a.piezas_feed_historias)[0];
+    return [{ eventos_2027: ventanas.length, mes_pico: pico ? pico.mes_nombre : '', mes_pico_num: pico ? pico.mes : null, cuentas_alta_pico: pico ? pico.cuentas_alta : 0, cruces: alertas.length }];
+  },
+});
+</script>
+
+<script>
+['k-mes', 'k-alta', 'k-cruces'].forEach((name) => {
+  const field = { 'k-mes': 'mes_pico', 'k-alta': 'cuentas_alta_pico', 'k-cruces': 'cruces' }[name];
+  dash.draw(name, (el) => {
+    const r = dash.data('resumen');
+    if (r.status !== 'ok' || !r.data || !r.data[0]) { el.textContent = '—'; return; }
+    const v = r.data[0][field];
+    el.textContent = String(v);
+  });
+});
+
+[['g-con', 'con_expo'], ['g-sin', 'sin_expo']].forEach(([name, grupo]) => {
+  dash.draw(name, (el) => {
+    const g = dash.data('grupos');
+    const r = g.status === 'ok' && g.data ? g.data.find((x) => x.grupo === grupo) : null;
+    el.textContent = r ? String(r.cantidad) : '—';
+  });
+  dash.draw(name + '-lista', (ul) => {
+    const g = dash.data('grupos');
+    const r = g.status === 'ok' && g.data ? g.data.find((x) => x.grupo === grupo) : null;
+    ul.replaceChildren(...(r ? String(r.cuentas).split(' | ') : []).map((c) => { const li = document.createElement('li'); li.textContent = c; return li; }));
+  });
+});
+
+document.querySelectorAll('.mfa-seg').forEach((b) => b.addEventListener('click', () => {
+  window.MFA.modo = b.dataset.modo;
+  document.querySelectorAll('.mfa-seg').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+  dash.draw('gantt');
+}));
+document.querySelectorAll('.mfa-mes').forEach((s) => s.addEventListener('change', () => {
+  window.MFA.mes = +s.value;
+  dash.draw('detalle'); dash.draw('heat'); dash.draw('contenidos'); dash.draw('gantt');
+}));
+window.MFA.setMes = (m) => {
+  window.MFA.mes = m;
+  document.querySelectorAll('.mfa-mes').forEach((s) => { s.value = String(m); });
+  dash.draw('detalle'); dash.draw('heat'); dash.draw('contenidos'); dash.draw('gantt');
+};
+window.MFA.mesActual = () => {
+  if (window.MFA.mes) return window.MFA.mes;
+  const r = dash.data('resumen');
+  return (r.status === 'ok' && r.data && r.data[0] && +r.data[0].mes_pico_num) || 1;
+};
+</script>
+
+<script>
+dash.draw('gantt', (el) => {
+  const st = window.MFA.ok('eventos', 'demanda', 'agenda', 'ventanas');
+  if (st !== 'ok') { window.MFA.fail(el, st); return; }
+  const M = window.MFA;
+  const eventos = [...dash.data('eventos').data].sort((a, b) => +a.orden - +b.orden);
+  const demanda = dash.data('demanda').data;
+  const agenda = dash.data('agenda').data;
+  const ventanas = new Map(dash.data('ventanas').data.map((v) => [v.cuenta, v]));
+  const dem = new Map(demanda.map((d) => [d.cuenta + '|' + d.mes, d]));
+  const modo = M.modo, mesSel = M.mesActual();
+
+  el.replaceChildren();
+  // Leyenda
+  const leg = document.createElement('div'); leg.className = 'mfa-legend'; el.appendChild(leg);
+  M.filtro = M.filtro || { etapa: new Set(), demanda: new Set() };
+  const ocultas = M.filtro[modo];
+  const addLeg = (color, txt, border, key, acr) => {
+    const s = document.createElement(key ? 'button' : 'span');
+    if (key) {
+      s.type = 'button'; s.className = 'mfa-fbtn'; s.setAttribute('aria-pressed', String(!ocultas.has(key)));
+      s.setAttribute('aria-label', `${ocultas.has(key) ? 'Mostrar' : 'Ocultar'} ${txt}`);
+      s.addEventListener('click', () => { if (ocultas.has(key)) ocultas.delete(key); else ocultas.add(key); dash.draw('gantt'); });
+    }
+    const sw = document.createElement('i'); sw.className = acr ? 'mfa-acr' : 'mfa-sw'; if (!acr) sw.style.background = color; if (border) sw.style.border = '1px solid var(--color-border-line)';
+    s.append(sw, document.createTextNode(txt)); leg.appendChild(s);
+  };
+  if (modo === 'etapa') M.ETAPAS.forEach((e) => addLeg(M.colorEtapa(e), e, e === 'OFF', e));
+  else ['ALTA', 'MEDIA', 'BAJA'].forEach((d) => addLeg(M.colorDem(d, 65), M.DEM[d].l, false, d)), addLeg(M.colorDem('PICO', 90), 'Alta · mes de evento', false, 'PICO'), addLeg('transparent', 'OFF', true, 'OFF');
+  addLeg(null, 'Acreditación activa', false, 'ACR', true);
+  if (ocultas.size) { const all = document.createElement('button'); all.type = 'button'; all.className = 'mfa-fall'; all.textContent = 'Ver todas'; all.addEventListener('click', () => { ocultas.clear(); dash.draw('gantt'); }); leg.appendChild(all); }
+  const sep = document.createElement('i'); sep.className = 'mfa-legsep'; leg.appendChild(sep);
+  addLeg('#a31834', 'Agenda electoral'); addLeg('#f9b000', 'Agenda comercial');
+
+  const wrap = document.createElement('div'); wrap.className = 'mfa-scroll'; el.appendChild(wrap);
+  const W = Math.max(el.clientWidth || 800, 760);
+  const labelW = W < 900 ? 150 : 180, rowH = 28, pad = 8;
+  const svg = d3.select(wrap).append('svg').attr('width', W).attr('role', 'img')
+    .attr('aria-label', 'Línea de tiempo 2027 con la etapa o demanda mensual de cada cuenta, ventanas de campaña, días de evento y fechas de la agenda pública');
+  const x = d3.scaleUtc([Date.UTC(2027, 0, 1), Date.UTC(2028, 0, 1)], [labelW, W - pad]);
+
+  // Carriles para las etiquetas de agenda
+  const tmp = svg.append('g');
+  const labs = agenda.map((a) => {
+    const t = tmp.append('text').attr('font-size', 11).text(a.corto);
+    const w = t.node().getComputedTextLength() || a.corto.length * 6.5;
+    const cx = (x(Date.parse(a.inicio)) + x(Date.parse(a.fin) + 864e5)) / 2;
+    return { a, w, x0: Math.min(Math.max(cx - w / 2, labelW), W - pad - w) };
+  }).sort((p, q) => p.x0 - q.x0);
+  tmp.remove();
+  const lanes = [];
+  labs.forEach((l) => { let i = lanes.findIndex((end) => end + 6 < l.x0); if (i < 0) { i = lanes.length; lanes.push(0); } lanes[i] = l.x0 + l.w; l.lane = i; });
+  const laneH = 15, top = lanes.length * laneH + 30;
+  const H = top + eventos.length * rowH + 6;
+  svg.attr('height', H).attr('viewBox', `0 0 ${W} ${H}`);
+  const pat = svg.append('defs').append('pattern').attr('id', 'mfa-acr-pat').attr('patternUnits', 'userSpaceOnUse').attr('width', 6).attr('height', 6).attr('patternTransform', 'rotate(45)');
+  pat.append('rect').attr('width', 2).attr('height', 6).style('fill', 'var(--color-fg)').attr('opacity', 0.55);
+
+  const tip = document.createElement('div'); tip.className = 'mfa-tip'; tip.hidden = true; el.appendChild(tip);
+  const show = (ev, title, lines) => {
+    tip.replaceChildren(); const b = document.createElement('b'); b.textContent = title; tip.appendChild(b);
+    lines.filter(Boolean).forEach((l) => { const d = document.createElement('div'); d.className = 'mfa-tip-m'; d.textContent = l; tip.appendChild(d); });
+    tip.hidden = false;
+    const r = el.getBoundingClientRect(); let lx = ev.clientX - r.left + 12, ly = ev.clientY - r.top + 12;
+    if (lx + 290 > r.width) lx = Math.max(0, ev.clientX - r.left - 290);
+    tip.style.left = lx + 'px'; tip.style.top = ly + 'px';
+  };
+  const hide = () => { tip.hidden = true; };
+  const bind = (sel, f) => sel.on('pointermove', (ev, d) => f(ev, d)).on('pointerdown', (ev, d) => f(ev, d)).on('pointerleave', hide);
+
+  // Encabezado de meses
+  const meses = d3.range(12).map((i) => ({ i, x0: x(Date.UTC(2027, i, 1)), x1: x(Date.UTC(2027, i + 1, 1)) }));
+  const mh = svg.append('g').selectAll('g').data(meses).join('g').style('cursor', 'pointer').on('click', (ev, d) => M.setMes(d.i + 1));
+  mh.append('rect').attr('x', (d) => d.x0).attr('y', top - 22).attr('width', (d) => d.x1 - d.x0).attr('height', 20).attr('fill', 'transparent');
+  mh.append('text').attr('x', (d) => (d.x0 + d.x1) / 2).attr('y', top - 8).attr('text-anchor', 'middle').attr('font-size', 11)
+    .style('fill', (d) => (d.i + 1 === mesSel ? 'var(--color-fg)' : 'var(--cds-text-secondary)'))
+    .style('font-weight', (d) => (d.i + 1 === mesSel ? 700 : 400)).text((d) => M.MES_C[d.i]);
+  svg.append('rect').attr('x', meses[mesSel - 1].x0).attr('y', top - 2).attr('width', meses[mesSel - 1].x1 - meses[mesSel - 1].x0)
+    .attr('height', eventos.length * rowH + 4).attr('rx', 4).attr('fill', 'none').style('stroke', 'var(--color-fg)').attr('stroke-width', 1.5).attr('opacity', 0.6);
+
+  // Filas
+  const rows = svg.append('g').selectAll('g').data(eventos).join('g').attr('transform', (d, i) => `translate(0,${top + i * rowH})`);
+  rows.append('text').attr('x', 0).attr('y', rowH / 2 + 4).attr('font-size', 12).style('fill', 'var(--color-fg)').text((d) => d.cuenta)
+    .each(function () { const n = this; while (n.getComputedTextLength() > labelW - 10 && n.textContent.length > 4) n.textContent = n.textContent.slice(0, -2) + '…'; });
+  const cells = rows.selectAll('rect.c').data((e) => d3.range(12).map((i) => ({ e, i, d: dem.get(e.cuenta + '|' + (i + 1)) }))).join('rect').attr('class', 'c')
+    .attr('x', (c) => meses[c.i].x0 + 1).attr('y', 2).attr('width', (c) => meses[c.i].x1 - meses[c.i].x0 - 2).attr('height', rowH - 4).attr('rx', 3)
+    .style('fill', (c) => !c.d ? 'transparent' : modo === 'etapa' ? M.colorEtapa(c.d.etapa) : M.colorDem(c.d.demanda, c.d.demanda === 'PICO' ? 90 : 65))
+    .style('fill-opacity', (c) => (c.d && ocultas.has(modo === 'etapa' ? c.d.etapa : c.d.demanda) ? 0.07 : modo === 'etapa' && c.d && c.d.demanda !== 'OFF' ? 0.85 : 1))
+    .style('stroke-opacity', (c) => (c.d && ocultas.has(modo === 'etapa' ? c.d.etapa : c.d.demanda) ? 0.3 : 1))
+    .style('stroke', (c) => (!c.d || c.d.demanda === 'OFF' ? 'var(--color-border-line)' : 'none'));
+  rows.selectAll('rect.acr').data((e) => d3.range(12).map((i) => ({ i, d: dem.get(e.cuenta + '|' + (i + 1)) })).filter((c) => c.d && c.d.acreditacion_activa === 'Sí' && !ocultas.has('ACR'))).join('rect').attr('class', 'acr')
+    .attr('x', (c) => meses[c.i].x0 + 1).attr('y', 2).attr('width', (c) => meses[c.i].x1 - meses[c.i].x0 - 2).attr('height', rowH - 4).attr('rx', 3)
+    .attr('fill', 'url(#mfa-acr-pat)').style('pointer-events', 'none');
+  bind(cells, (ev, c) => {
+    if (!c.d) return;
+    show(ev, `${c.e.cuenta} · ${M.MESES[c.i]}`, [
+      `Etapa: ${c.d.etapa}`, c.d.acreditacion_activa === 'Sí' ? 'Acreditación activa' : '', `Demanda: ${M.DEM[c.d.demanda] ? M.DEM[c.d.demanda].l : c.d.demanda}`,
+      `Origen: ${c.d.origen}`,
+    ]);
+  });
+
+  // Agenda pública (franjas y líneas)
+  const ag = svg.append('g');
+  agenda.forEach((a) => {
+    const x0 = x(Date.parse(a.inicio)), x1 = x(Date.parse(a.fin) + 864e5), col = M.colorAgenda(a.tipo);
+    const g = ag.append('g');
+    if (x1 - x0 > 6) g.append('rect').attr('x', x0).attr('y', top - 2).attr('width', x1 - x0).attr('height', eventos.length * rowH + 4).style('fill', col).attr('fill-opacity', 0.14).style('stroke', col).attr('stroke-opacity', 0.5).attr('stroke-dasharray', '3 3');
+    else g.append('line').attr('x1', (x0 + x1) / 2).attr('x2', (x0 + x1) / 2).attr('y1', top - 2).attr('y2', top + eventos.length * rowH + 2).style('stroke', col).attr('stroke-width', 2).attr('stroke-dasharray', a.estado === 'Confirmada por ley' ? null : '4 3');
+    g.style('pointer-events', 'none');
+  });
+  const lg = svg.append('g').selectAll('g').data(labs).join('g').style('cursor', 'default');
+  lg.append('text').attr('x', (l) => l.x0).attr('y', (l) => 11 + l.lane * laneH).attr('font-size', 11).attr('font-weight', 600)
+    .style('fill', (l) => M.colorAgenda(l.a.tipo)).text((l) => l.a.corto);
+  bind(lg, (ev, l) => show(ev, l.a.nombre, [`${M.fRango(l.a.inicio, l.a.fin)} · ${l.a.estado}`, l.a.nota]));
+
+  // Campañas y eventos
+  const ce = rows.filter((e) => ventanas.has(e.cuenta)).append('g');
+  ce.append('line').attr('x1', (e) => x(Date.parse(ventanas.get(e.cuenta).campania_inicio))).attr('x2', (e) => x(Date.parse(e.inicio)))
+    .attr('y1', rowH / 2).attr('y2', rowH / 2).style('stroke', 'var(--color-fg)').attr('stroke-width', 2.5);
+  ce.append('line').attr('x1', (e) => x(Date.parse(ventanas.get(e.cuenta).campania_inicio))).attr('x2', (e) => x(Date.parse(ventanas.get(e.cuenta).campania_inicio)))
+    .attr('y1', rowH / 2 - 5).attr('y2', rowH / 2 + 5).style('stroke', 'var(--color-fg)').attr('stroke-width', 2);
+  ce.append('rect').attr('x', (e) => x(Date.parse(e.inicio))).attr('width', (e) => Math.max(5, x(Date.parse(e.fin) + 864e5) - x(Date.parse(e.inicio))))
+    .attr('y', rowH / 2 - 6).attr('height', 12).attr('rx', 2).style('fill', 'var(--color-fg)');
+  ce.append('text').attr('x', (e) => x(Date.parse(e.fin) + 864e5) + 4).attr('y', rowH / 2 + 4).attr('font-size', 11).attr('font-weight', 600)
+    .style('fill', 'var(--color-fg)').style('stroke', 'var(--color-bg)').attr('stroke-width', 3).attr('paint-order', 'stroke').text((e) => M.fRango(e.inicio, e.fin));
+  const hit = ce.append('rect').attr('x', (e) => x(Date.parse(ventanas.get(e.cuenta).campania_inicio))).attr('y', rowH / 2 - 8)
+    .attr('width', (e) => x(Date.parse(e.fin) + 864e5) - x(Date.parse(ventanas.get(e.cuenta).campania_inicio))).attr('height', 16).attr('fill', 'transparent');
+  bind(hit, (ev, e) => { const v = ventanas.get(e.cuenta); show(ev, e.evento, [`Evento: ${M.fRango(e.inicio, e.fin)} · ${e.sede}`, `Campaña: ${M.fRango(v.campania_inicio, e.fin)}`, e.nota]); });
+
+  // Cuentas sin evento en 2027
+  rows.filter((e) => !ventanas.has(e.cuenta) && e.estado !== 'Institucional').append('text')
+    .attr('x', W - pad - 4).attr('y', rowH / 2 + 4).attr('text-anchor', 'end').attr('font-size', 10.5)
+    .style('fill', 'var(--color-fg)').style('stroke', 'var(--color-bg)').attr('stroke-width', 3).attr('paint-order', 'stroke')
+    .text((e) => (e.inicio ? `${e.estado}: ${M.fRango(e.inicio, e.fin)} 2028` : e.estado));
+});
+</script>
+
+<script>
+dash.draw('heat', (el) => {
+  const st = window.MFA.ok('demanda', 'eventos');
+  if (st !== 'ok') { window.MFA.fail(el, st); return; }
+  const M = window.MFA, mesSel = M.mesActual();
+  const eventos = [...dash.data('eventos').data].sort((a, b) => +a.orden - +b.orden);
+  const dem = new Map(dash.data('demanda').data.map((d) => [d.cuenta + '|' + d.mes, d]));
+  el.replaceChildren();
+  const t = document.createElement('table'); t.className = 'mfa-tab'; t.id = 'tabla-carga'; el.appendChild(t);
+  const th = t.createTHead().insertRow();
+  const h0 = document.createElement('th'); h0.textContent = 'Cuenta'; th.appendChild(h0);
+  M.MES_C.forEach((m, i) => { const h = document.createElement('th'); h.textContent = m; h.style.cursor = 'pointer'; if (i + 1 === mesSel) h.style.color = 'var(--color-fg)'; h.addEventListener('click', () => M.setMes(i + 1)); th.appendChild(h); });
+  const tb = t.createTBody();
+  eventos.forEach((e) => {
+    const r = tb.insertRow(); const c0 = r.insertCell(); c0.textContent = e.cuenta;
+    for (let m = 1; m <= 12; m++) {
+      const d = dem.get(e.cuenta + '|' + m), c = r.insertCell();
+      if (!d) { c.textContent = '·'; continue; }
+      c.textContent = d.demanda === 'OFF' ? 'OFF' : d.demanda === 'PICO' ? '★' : '';
+      c.setAttribute('aria-label', `${e.cuenta}, ${M.MESES[m - 1]}: ${M.DEM[d.demanda].l}`);
+      c.style.background = M.colorDem(d.demanda);
+      if (d.demanda === 'PICO') c.style.fontWeight = 700;
+      if (d.demanda === 'OFF') c.style.color = 'var(--color-fg-muted)';
+      c.style.minWidth = '52px';
+      if (m === mesSel) c.classList.add('mfa-sel');
+      c.dataset.source = 'demanda'; c.dataset.field = 'demanda'; c.dataset.where = `cuenta=${M.enc(e.cuenta)}&mes=${m}`;
+    }
+  });
+});
+
+dash.draw('contenidos', (el) => {
+  const st = window.MFA.ok('carga');
+  if (st !== 'ok') { window.MFA.fail(el, st); return; }
+  const M = window.MFA, mesSel = M.mesActual();
+  const carga = dash.data('carga').data;
+  el.replaceChildren();
+  const t = document.createElement('table'); t.className = 'mfa-tab'; t.id = 'tabla-contenidos'; el.appendChild(t);
+  const th = t.createTHead().insertRow();
+  const h0 = document.createElement('th'); h0.textContent = 'Contenido'; th.appendChild(h0);
+  M.MES_C.forEach((m, i) => { const h = document.createElement('th'); h.textContent = m; h.style.cursor = 'pointer'; if (i + 1 === mesSel) h.style.color = 'var(--color-fg)'; h.addEventListener('click', () => M.setMes(i + 1)); th.appendChild(h); });
+  const tb = t.createTBody();
+  const sem = (v) => (v >= 5 ? '#db0720' : v >= 3 ? '#f9b000' : '#52ae32');
+  [['piezas_feed_historias', 'Contenidos totales (feed + historias)'], ['videos', 'Videos'], ['albumes', 'Álbumes informativos / carruseles'], ['cuentas_alta', 'Cuentas en alta', true]].forEach(([f, lab, dot]) => {
+    const r = tb.insertRow(); const c0 = r.insertCell(); c0.textContent = lab; c0.style.fontWeight = 600;
+    carga.forEach((row) => {
+      const c = r.insertCell();
+      if (dot) { const d = document.createElement('i'); d.className = 'mfa-dot'; d.style.background = sem(+row[f]); c.appendChild(d); }
+      const s = document.createElement('span'); s.textContent = d3.format(',')(+row[f]).replace(/,/g, '.');
+      s.dataset.source = 'carga'; s.dataset.field = f; s.dataset.where = `mes=${row.mes}`; c.appendChild(s);
+      if (+row.mes === mesSel) c.classList.add('mfa-sel');
+    });
+  });
+});
+</script>
+
+<script>
+dash.draw('detalle', (el) => {
+  const st = window.MFA.ok('demanda', 'eventos', 'ventanas', 'carga', 'agenda');
+  if (st !== 'ok') { window.MFA.fail(el, st); return; }
+  const M = window.MFA, mes = M.mesActual();
+  document.querySelectorAll('.mfa-mes').forEach((s) => { if (s.value !== String(mes)) s.value = String(mes); });
+  const eventos = [...dash.data('eventos').data].sort((a, b) => +a.orden - +b.orden);
+  const dem = new Map(dash.data('demanda').data.filter((d) => +d.mes === mes).map((d) => [d.cuenta, d]));
+  const ventanas = new Map(dash.data('ventanas').data.map((v) => [v.cuenta, v]));
+  const c = dash.data('carga').data.find((r) => +r.mes === mes);
+  const ini = Date.UTC(2027, mes - 1, 1), fin = Date.UTC(2027, mes, 0);
+  const agenda = dash.data('agenda').data.filter((a) => Date.parse(a.inicio) <= fin && Date.parse(a.fin) >= ini);
+  el.replaceChildren();
+
+  const head = document.createElement('div'); head.className = 'mfa-card'; head.style.marginBottom = 'var(--cds-gap-sm)'; el.appendChild(head);
+  const p = document.createElement('p'); p.style.margin = '0'; head.appendChild(p);
+  const num = (f, txt) => { const b = document.createElement('b'); b.textContent = String(c[f]); b.dataset.source = 'carga'; b.dataset.field = f; b.dataset.where = `mes=${mes}`; p.append(b, document.createTextNode(txt)); };
+  p.append(document.createTextNode(`${M.MESES[mes - 1]} 2027: `));
+  num('cuentas_alta', ' cuentas en demanda alta.');
+  const ap = document.createElement('p'); ap.className = 'mfa-note'; ap.style.margin = '6px 0 0'; head.appendChild(ap);
+  if (!agenda.length) ap.textContent = 'Sin fechas de la agenda pública este mes.';
+  else agenda.forEach((a, i) => { const dot = document.createElement('i'); dot.className = 'mfa-dot'; dot.style.background = M.colorAgenda(a.tipo); const s = document.createElement('span'); s.textContent = `${a.nombre} (${M.fRango(a.inicio, a.fin)}, ${a.estado.toLowerCase()})`; ap.append(dot, s); if (i < agenda.length - 1) ap.append(document.createTextNode('   ')); });
+
+  const grid = document.createElement('div'); grid.className = 'mfa-grid'; el.appendChild(grid);
+  eventos.forEach((e) => {
+    const d = dem.get(e.cuenta); if (!d) return;
+    const card = document.createElement('div'); card.className = 'mfa-card mfa-acc' + (d.demanda === 'OFF' ? ' mfa-off' : '');
+    card.dataset.source = 'demanda'; card.dataset.where = `cuenta=${M.enc(e.cuenta)}&mes=${mes}`;
+    const h = document.createElement('h3'); h.textContent = e.cuenta; card.appendChild(h);
+    const v = ventanas.get(e.cuenta);
+    if (v) {
+      const e0 = Date.parse(e.inicio), e1 = Date.parse(e.fin), dias = Math.round((e0 - ini) / 864e5);
+      if (e0 > fin) { const pill = document.createElement('span'); pill.className = 'mfa-pill'; pill.textContent = `Faltan ${dias} días`; card.appendChild(pill); }
+      else if (e0 >= ini) { const pill = document.createElement('span'); pill.className = 'mfa-pill mfa-pill-ev'; pill.textContent = dias > 0 ? `Evento este mes · faltan ${dias} días` : 'Evento este mes'; card.appendChild(pill); }
+      else if (e1 >= ini) { const pill = document.createElement('span'); pill.className = 'mfa-pill mfa-pill-ev'; pill.textContent = 'Evento este mes'; card.appendChild(pill); }
+    }
+    const chip = document.createElement('span'); chip.className = 'mfa-chip'; const sw = document.createElement('i'); sw.className = 'mfa-sw'; sw.style.background = M.colorEtapa(d.etapa); if (d.etapa === 'OFF') sw.style.border = '1px solid var(--color-border-line)';
+    const et = document.createElement('span'); et.textContent = d.etapa; et.dataset.source = 'demanda'; et.dataset.field = 'etapa'; et.dataset.where = card.dataset.where; chip.append(sw, et); card.appendChild(chip);
+    if (d.acreditacion_activa === 'Sí') { const ac = document.createElement('span'); ac.className = 'mfa-chip'; const asw = document.createElement('i'); asw.className = 'mfa-acr'; const at = document.createElement('span'); at.textContent = 'Acreditación activa'; at.dataset.source = 'demanda'; at.dataset.field = 'acreditacion_activa'; at.dataset.where = card.dataset.where; ac.append(asw, at); card.appendChild(ac); }
+    const dl = document.createElement('div'); const dv = document.createElement('b'); dv.textContent = d.demanda === 'OFF' ? 'OFF' : `Demanda ${M.DEM[d.demanda].l.toLowerCase()}`; dv.dataset.source = 'demanda'; dv.dataset.field = 'demanda'; dv.dataset.where = card.dataset.where; dl.appendChild(dv);
+    card.appendChild(dl);
+    const info = document.createElement('div'); info.className = 'mfa-m';
+    if (v) info.textContent = `Evento ${M.fRango(e.inicio, e.fin)} · campaña desde ${M.fRango(v.campania_inicio)}`;
+    else info.textContent = e.inicio ? `${e.estado}: ${M.fRango(e.inicio, e.fin)} 2028` : e.estado;
+    card.appendChild(info);
+    if (e.nota) { const nt = document.createElement('div'); nt.className = 'mfa-m'; nt.textContent = e.nota; card.appendChild(nt); }
+    grid.appendChild(card);
+  });
+});
+</script>
+
+<script>
+dash.draw('agenda-filas', (tb) => {
+  const A = dash.data('agenda');
+  if (A.status !== 'ok') { tb.replaceChildren(); return; }
+  const M = window.MFA;
+  tb.replaceChildren(...[...A.data].sort((a, b) => Date.parse(a.inicio) - Date.parse(b.inicio)).map((a) => {
+    const tr = document.createElement('tr'); tr.dataset.key = a.id;
+    const c1 = document.createElement('td'); const dot = document.createElement('i'); dot.className = 'mfa-dot'; dot.style.background = M.colorAgenda(a.tipo);
+    const nm = document.createElement('span'); nm.textContent = a.nombre; const nt = document.createElement('div'); nt.className = 'mfa-note'; nt.textContent = a.nota; c1.append(dot, nm, nt);
+    const c2 = document.createElement('td'); c2.textContent = M.fRango(a.inicio, a.fin); c2.style.whiteSpace = 'nowrap';
+    const c3 = document.createElement('td'); c3.textContent = a.estado;
+    tr.append(c1, c2, c3); return tr;
+  }));
+});
+
+dash.draw('alertas', (el) => {
+  const A = dash.data('alertas');
+  if (A.status !== 'ok' || !A.data) { el.replaceChildren(); return; }
+  const M = window.MFA;
+  if (!A.data.length) { const p = document.createElement('p'); p.className = 'mfa-note'; p.textContent = 'Sin cruces.'; el.replaceChildren(p); return; }
+  const rank = { Alto: 0, Medio: 1, Oportunidad: 2 };
+  const col = { Alto: '#db0720', Medio: '#f9b000', Oportunidad: '#52ae32' };
+  const porCuenta = d3.groups(A.data, (a) => a.cuenta).map(([cuenta, items]) => ({ cuenta, items: items.sort((x, y) => Date.parse(x.inicio) - Date.parse(y.inicio)), nivel: items.reduce((m, a) => (rank[a.impacto] < rank[m] ? a.impacto : m), 'Oportunidad') }))
+    .sort((x, y) => rank[x.nivel] - rank[y.nivel] || Date.parse(x.items[0].evento_inicio) - Date.parse(y.items[0].evento_inicio));
+  el.replaceChildren(...porCuenta.map((g) => {
+    const card = document.createElement('div'); card.className = 'mfa-card mfa-acc'; card.style.borderLeft = `4px solid ${col[g.nivel]}`;
+    card.dataset.source = 'alertas';
+    const h = document.createElement('h3'); h.textContent = g.cuenta; card.appendChild(h);
+    const sub = document.createElement('div'); sub.className = 'mfa-m'; sub.textContent = `Evento ${M.fRango(g.items[0].evento_inicio, g.items[0].evento_fin)}`; card.appendChild(sub);
+    const badge = document.createElement('span'); badge.className = 'mfa-risk'; badge.style.alignSelf = 'flex-start';
+    badge.style.background = `color-mix(in srgb, ${col[g.nivel]} 22%, transparent)`; badge.style.border = `1px solid ${col[g.nivel]}`;
+    badge.textContent = g.nivel === 'Oportunidad' ? 'Oportunidad' : `Impacto ${g.nivel.toLowerCase()}`; card.appendChild(badge);
+    g.items.forEach((a) => {
+      const row = document.createElement('div'); row.className = 'mfa-cruce'; row.dataset.source = 'alertas'; row.dataset.where = `id=${M.enc(a.id)}`;
+      const dot = document.createElement('i'); dot.className = 'mfa-dot'; dot.style.background = col[a.impacto]; dot.style.flex = 'none';
+      const b = document.createElement('b'); b.textContent = a.corto || a.fecha_publica;
+      const t = document.createElement('span');
+      t.textContent = `${M.fRango(a.inicio, a.fin)} · ` + (a.momento === 'después del evento' ? `${a.dias_despues} día${a.dias_despues === 1 ? '' : 's'} después del evento` : a.momento);
+      row.append(dot, b, t); card.appendChild(row);
+    });
+    return card;
+  }));
+});
+
+dash.draw('niveles-filas', (tb) => {
+  const N = dash.data('niveles');
+  if (N.status !== 'ok') { tb.replaceChildren(); return; }
+  tb.replaceChildren(...N.data.filter((n) => n.demanda !== 'OFF' && n.demanda !== 'PICO').map((n) => {
+    const tr = document.createElement('tr'); tr.dataset.key = n.demanda;
+    [n.etiqueta, n.criterio].forEach((v, i) => { const td = document.createElement('td'); td.textContent = v; if (i) { td.style.textAlign = 'left'; td.style.whiteSpace = 'normal'; } tr.appendChild(td); });
+    return tr;
+  }));
+});
+</script>
+
+<p class="mfa-footer">Planificación de contenidos 2027 · Messe Frankfurt Argentina · Actualizado: 11/11/2026</p>
+</div>
+<script>dash._start();</script>
+</body>
+</html>
