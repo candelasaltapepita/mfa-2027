@@ -1,4 +1,4 @@
-// Datos del tablero. Actualizado: 11/11/2026
+// Datos del tablero. Actualizado: 25/11/2026
 window.DATA = {
  "eventos": [
   {
@@ -29,7 +29,7 @@ window.DATA = {
    "fin": "2027-04-28",
    "sede": "Centro de Convenciones de Buenos Aires (CEC)",
    "estado": "Confirmado 2027",
-   "nota": "Gestión solo de febrero a abril."
+   "nota": "Gestión solo de febrero a mayo."
   },
   {
    "orden": "4",
@@ -99,7 +99,7 @@ window.DATA = {
    "fin": "",
    "sede": "",
    "estado": "Fecha a confirmar",
-   "nota": "Aún TBC si se realiza en 2027. Demanda provisoria tomada del Excel."
+   "nota": "Aún TBC si se realiza en 2027. Demanda provisoria."
   },
   {
    "orden": "11",
@@ -139,7 +139,7 @@ window.DATA = {
    "demanda": "MEDIA",
    "etapa": "Institucional",
    "acreditacion_activa": "No",
-   "origen": "Excel"
+   "origen": "Excel Demandas 2027 (confirmado)"
   },
   {
    "cuenta": "Messe Frankfurt Argentina",
@@ -147,7 +147,7 @@ window.DATA = {
    "demanda": "MEDIA",
    "etapa": "Institucional",
    "acreditacion_activa": "No",
-   "origen": "Excel"
+   "origen": "Excel Demandas 2027 (confirmado)"
   },
   {
    "cuenta": "Messe Frankfurt Argentina",
@@ -155,7 +155,7 @@ window.DATA = {
    "demanda": "MEDIA",
    "etapa": "Institucional",
    "acreditacion_activa": "No",
-   "origen": "Excel"
+   "origen": "Excel Demandas 2027 (confirmado)"
   },
   {
    "cuenta": "Messe Frankfurt Argentina",
@@ -163,7 +163,7 @@ window.DATA = {
    "demanda": "MEDIA",
    "etapa": "Institucional",
    "acreditacion_activa": "No",
-   "origen": "Excel"
+   "origen": "Excel Demandas 2027 (confirmado)"
   },
   {
    "cuenta": "Messe Frankfurt Argentina",
@@ -171,7 +171,7 @@ window.DATA = {
    "demanda": "MEDIA",
    "etapa": "Institucional",
    "acreditacion_activa": "No",
-   "origen": "Excel"
+   "origen": "Excel Demandas 2027 (confirmado)"
   },
   {
    "cuenta": "Messe Frankfurt Argentina",
@@ -179,7 +179,7 @@ window.DATA = {
    "demanda": "MEDIA",
    "etapa": "Institucional",
    "acreditacion_activa": "No",
-   "origen": "Excel"
+   "origen": "Excel Demandas 2027 (confirmado)"
   },
   {
    "cuenta": "Messe Frankfurt Argentina",
@@ -187,7 +187,7 @@ window.DATA = {
    "demanda": "MEDIA",
    "etapa": "Institucional",
    "acreditacion_activa": "No",
-   "origen": "Excel"
+   "origen": "Excel Demandas 2027 (confirmado)"
   },
   {
    "cuenta": "Messe Frankfurt Argentina",
@@ -195,7 +195,7 @@ window.DATA = {
    "demanda": "MEDIA",
    "etapa": "Institucional",
    "acreditacion_activa": "No",
-   "origen": "Excel"
+   "origen": "Excel Demandas 2027 (confirmado)"
   },
   {
    "cuenta": "Messe Frankfurt Argentina",
@@ -203,7 +203,7 @@ window.DATA = {
    "demanda": "MEDIA",
    "etapa": "Institucional",
    "acreditacion_activa": "No",
-   "origen": "Excel"
+   "origen": "Excel Demandas 2027 (confirmado)"
   },
   {
    "cuenta": "Messe Frankfurt Argentina",
@@ -211,7 +211,7 @@ window.DATA = {
    "demanda": "MEDIA",
    "etapa": "Institucional",
    "acreditacion_activa": "No",
-   "origen": "Excel"
+   "origen": "Excel Demandas 2027 (confirmado)"
   },
   {
    "cuenta": "Messe Frankfurt Argentina",
@@ -219,7 +219,7 @@ window.DATA = {
    "demanda": "MEDIA",
    "etapa": "Institucional",
    "acreditacion_activa": "No",
-   "origen": "Excel"
+   "origen": "Excel Demandas 2027 (confirmado)"
   },
   {
    "cuenta": "Messe Frankfurt Argentina",
@@ -227,103 +227,103 @@ window.DATA = {
    "demanda": "MEDIA",
    "etapa": "Institucional",
    "acreditacion_activa": "No",
-   "origen": "Excel"
+   "origen": "Excel Demandas 2027 (confirmado)"
   },
   {
    "cuenta": "Emitex",
    "mes": "1",
-   "demanda": "MEDIA",
+   "demanda": "BAJA",
    "etapa": "Mix convocatoria expositores / visitantes",
-   "acreditacion_activa": "Sí",
-   "origen": "Excel ajustado a fecha 2027 (patrón corrido 2 meses)"
+   "acreditacion_activa": "No",
+   "origen": "Excel Demandas 2027 (confirmado)"
   },
   {
    "cuenta": "Emitex",
    "mes": "2",
-   "demanda": "ALTA",
+   "demanda": "MEDIA",
    "etapa": "Mix convocatoria expositores / visitantes",
-   "acreditacion_activa": "Sí",
-   "origen": "Excel ajustado a fecha 2027 (patrón corrido 2 meses)"
+   "acreditacion_activa": "No",
+   "origen": "Excel Demandas 2027 (confirmado)"
   },
   {
    "cuenta": "Emitex",
    "mes": "3",
    "demanda": "ALTA",
    "etapa": "Mix convocatoria expositores / visitantes",
-   "acreditacion_activa": "Sí",
-   "origen": "Excel ajustado a fecha 2027 (patrón corrido 2 meses)"
+   "acreditacion_activa": "No",
+   "origen": "Excel Demandas 2027 (confirmado)"
   },
   {
    "cuenta": "Emitex",
    "mes": "4",
    "demanda": "PICO",
    "etapa": "Evento",
-   "acreditacion_activa": "Sí",
-   "origen": "Excel ajustado a fecha 2027 (patrón corrido 2 meses)"
+   "acreditacion_activa": "No",
+   "origen": "Excel Demandas 2027 (confirmado)"
   },
   {
    "cuenta": "Emitex",
    "mes": "5",
-   "demanda": "BAJA",
+   "demanda": "MEDIA",
    "etapa": "Post evento",
    "acreditacion_activa": "No",
-   "origen": "Excel ajustado a fecha 2027 (patrón corrido 2 meses)"
+   "origen": "Excel Demandas 2027 (confirmado)"
   },
   {
    "cuenta": "Emitex",
    "mes": "6",
-   "demanda": "BAJA",
-   "etapa": "Post evento",
+   "demanda": "OFF",
+   "etapa": "OFF",
    "acreditacion_activa": "No",
-   "origen": "Excel ajustado a fecha 2027 (patrón corrido 2 meses)"
+   "origen": "Excel Demandas 2027 (confirmado)"
   },
   {
    "cuenta": "Emitex",
    "mes": "7",
-   "demanda": "BAJA",
-   "etapa": "Comercialización",
+   "demanda": "OFF",
+   "etapa": "OFF",
    "acreditacion_activa": "No",
-   "origen": "Excel ajustado a fecha 2027 (patrón corrido 2 meses)"
+   "origen": "Excel Demandas 2027 (confirmado)"
   },
   {
    "cuenta": "Emitex",
    "mes": "8",
-   "demanda": "MEDIA",
-   "etapa": "Comercialización",
+   "demanda": "OFF",
+   "etapa": "OFF",
    "acreditacion_activa": "No",
-   "origen": "Excel ajustado a fecha 2027 (patrón corrido 2 meses)"
+   "origen": "Excel Demandas 2027 (confirmado)"
   },
   {
    "cuenta": "Emitex",
    "mes": "9",
-   "demanda": "BAJA",
-   "etapa": "Comercialización",
+   "demanda": "OFF",
+   "etapa": "OFF",
    "acreditacion_activa": "No",
-   "origen": "Excel ajustado a fecha 2027 (patrón corrido 2 meses)"
+   "origen": "Excel Demandas 2027 (confirmado)"
   },
   {
    "cuenta": "Emitex",
    "mes": "10",
-   "demanda": "BAJA",
-   "etapa": "Comercialización",
+   "demanda": "MEDIA",
+   "etapa": "",
    "acreditacion_activa": "No",
-   "origen": "Excel ajustado a fecha 2027 (patrón corrido 2 meses)"
+   "origen": "Excel Demandas 2027 (confirmado)"
   },
   {
    "cuenta": "Emitex",
    "mes": "11",
-   "demanda": "BAJA",
-   "etapa": "Comercialización",
+   "demanda": "MEDIA",
+   "etapa": "",
    "acreditacion_activa": "No",
-   "origen": "Excel ajustado a fecha 2027 (patrón corrido 2 meses)"
+   "origen": "Excel Demandas 2027 (confirmado)"
   },
   {
    "cuenta": "Emitex",
    "mes": "12",
-   "demanda": "MEDIA",
-   "etapa": "Comercialización",
+   "demanda": "BAJA",
+   "etapa": "",
    "acreditacion_activa": "No",
-   "origen": "Excel ajustado a fecha 2027 (patrón corrido 2 meses)"
+   "origen": "Excel Demandas 2027 (confirmado)"
   },
   {
    "cuenta": "Expo EFI",
@@ -331,7 +331,7 @@ window.DATA = {
    "demanda": "OFF",
    "etapa": "OFF",
    "acreditacion_activa": "No",
-   "origen": "Excel (solo feb–abr)"
+   "origen": "Excel Demandas 2027 (confirmado), ídem 2026"
   },
   {
    "cuenta": "Expo EFI",
@@ -339,7 +339,7 @@ window.DATA = {
    "demanda": "BAJA",
    "etapa": "Mix convocatoria expositores / visitantes",
    "acreditacion_activa": "No",
-   "origen": "Excel (solo feb–abr)"
+   "origen": "Excel Demandas 2027 (confirmado), ídem 2026"
   },
   {
    "cuenta": "Expo EFI",
@@ -347,7 +347,7 @@ window.DATA = {
    "demanda": "MEDIA",
    "etapa": "Mix convocatoria expositores / visitantes",
    "acreditacion_activa": "No",
-   "origen": "Excel (solo feb–abr)"
+   "origen": "Excel Demandas 2027 (confirmado), ídem 2026"
   },
   {
    "cuenta": "Expo EFI",
@@ -355,15 +355,15 @@ window.DATA = {
    "demanda": "PICO",
    "etapa": "Evento",
    "acreditacion_activa": "No",
-   "origen": "Excel (solo feb–abr)"
+   "origen": "Excel Demandas 2027 (confirmado), ídem 2026"
   },
   {
    "cuenta": "Expo EFI",
    "mes": "5",
-   "demanda": "OFF",
-   "etapa": "OFF",
+   "demanda": "ALTA",
+   "etapa": "Post evento",
    "acreditacion_activa": "No",
-   "origen": "Excel (solo feb–abr)"
+   "origen": "Excel Demandas 2027 (confirmado), ídem 2026"
   },
   {
    "cuenta": "Expo EFI",
@@ -371,7 +371,7 @@ window.DATA = {
    "demanda": "OFF",
    "etapa": "OFF",
    "acreditacion_activa": "No",
-   "origen": "Excel (solo feb–abr)"
+   "origen": "Excel Demandas 2027 (confirmado), ídem 2026"
   },
   {
    "cuenta": "Expo EFI",
@@ -379,7 +379,7 @@ window.DATA = {
    "demanda": "OFF",
    "etapa": "OFF",
    "acreditacion_activa": "No",
-   "origen": "Excel (solo feb–abr)"
+   "origen": "Excel Demandas 2027 (confirmado), ídem 2026"
   },
   {
    "cuenta": "Expo EFI",
@@ -387,7 +387,7 @@ window.DATA = {
    "demanda": "OFF",
    "etapa": "OFF",
    "acreditacion_activa": "No",
-   "origen": "Excel (solo feb–abr)"
+   "origen": "Excel Demandas 2027 (confirmado), ídem 2026"
   },
   {
    "cuenta": "Expo EFI",
@@ -395,7 +395,7 @@ window.DATA = {
    "demanda": "OFF",
    "etapa": "OFF",
    "acreditacion_activa": "No",
-   "origen": "Excel (solo feb–abr)"
+   "origen": "Excel Demandas 2027 (confirmado), ídem 2026"
   },
   {
    "cuenta": "Expo EFI",
@@ -403,7 +403,7 @@ window.DATA = {
    "demanda": "OFF",
    "etapa": "OFF",
    "acreditacion_activa": "No",
-   "origen": "Excel (solo feb–abr)"
+   "origen": "Excel Demandas 2027 (confirmado), ídem 2026"
   },
   {
    "cuenta": "Expo EFI",
@@ -411,7 +411,7 @@ window.DATA = {
    "demanda": "OFF",
    "etapa": "OFF",
    "acreditacion_activa": "No",
-   "origen": "Excel (solo feb–abr)"
+   "origen": "Excel Demandas 2027 (confirmado), ídem 2026"
   },
   {
    "cuenta": "Expo EFI",
@@ -419,15 +419,15 @@ window.DATA = {
    "demanda": "OFF",
    "etapa": "OFF",
    "acreditacion_activa": "No",
-   "origen": "Excel (solo feb–abr)"
+   "origen": "Excel Demandas 2027 (confirmado), ídem 2026"
   },
   {
    "cuenta": "Arminera",
    "mes": "1",
-   "demanda": "MEDIA",
+   "demanda": "BAJA",
    "etapa": "Comercialización",
    "acreditacion_activa": "No",
-   "origen": "Estimado con el patrón del Excel (fecha 2027)"
+   "origen": "Excel Demandas 2027 (confirmado)"
   },
   {
    "cuenta": "Arminera",
@@ -435,7 +435,7 @@ window.DATA = {
    "demanda": "MEDIA",
    "etapa": "Mix convocatoria expositores / visitantes",
    "acreditacion_activa": "No",
-   "origen": "Estimado con el patrón del Excel (fecha 2027)"
+   "origen": "Excel Demandas 2027 (confirmado)"
   },
   {
    "cuenta": "Arminera",
@@ -443,7 +443,7 @@ window.DATA = {
    "demanda": "ALTA",
    "etapa": "Mix convocatoria expositores / visitantes",
    "acreditacion_activa": "No",
-   "origen": "Estimado con el patrón del Excel (fecha 2027)"
+   "origen": "Excel Demandas 2027 (confirmado)"
   },
   {
    "cuenta": "Arminera",
@@ -451,7 +451,7 @@ window.DATA = {
    "demanda": "ALTA",
    "etapa": "Mix convocatoria expositores / visitantes",
    "acreditacion_activa": "No",
-   "origen": "Estimado con el patrón del Excel (fecha 2027)"
+   "origen": "Excel Demandas 2027 (confirmado)"
   },
   {
    "cuenta": "Arminera",
@@ -459,15 +459,15 @@ window.DATA = {
    "demanda": "PICO",
    "etapa": "Evento",
    "acreditacion_activa": "No",
-   "origen": "Estimado con el patrón del Excel (fecha 2027)"
+   "origen": "Excel Demandas 2027 (confirmado)"
   },
   {
    "cuenta": "Arminera",
    "mes": "6",
-   "demanda": "BAJA",
+   "demanda": "MEDIA",
    "etapa": "Post evento",
    "acreditacion_activa": "No",
-   "origen": "Estimado con el patrón del Excel (fecha 2027)"
+   "origen": "Excel Demandas 2027 (confirmado)"
   },
   {
    "cuenta": "Arminera",
@@ -475,47 +475,47 @@ window.DATA = {
    "demanda": "BAJA",
    "etapa": "Post evento",
    "acreditacion_activa": "No",
-   "origen": "Estimado con el patrón del Excel (fecha 2027)"
+   "origen": "Excel Demandas 2027 (confirmado)"
   },
   {
    "cuenta": "Arminera",
    "mes": "8",
-   "demanda": "BAJA",
-   "etapa": "Comercialización",
+   "demanda": "OFF",
+   "etapa": "OFF",
    "acreditacion_activa": "No",
-   "origen": "Estimado con el patrón del Excel (fecha 2027)"
+   "origen": "Excel Demandas 2027 (confirmado)"
   },
   {
    "cuenta": "Arminera",
    "mes": "9",
-   "demanda": "BAJA",
-   "etapa": "Comercialización",
+   "demanda": "OFF",
+   "etapa": "OFF",
    "acreditacion_activa": "No",
-   "origen": "Estimado con el patrón del Excel (fecha 2027)"
+   "origen": "Excel Demandas 2027 (confirmado)"
   },
   {
    "cuenta": "Arminera",
    "mes": "10",
-   "demanda": "BAJA",
-   "etapa": "Comercialización",
+   "demanda": "OFF",
+   "etapa": "OFF",
    "acreditacion_activa": "No",
-   "origen": "Estimado con el patrón del Excel (fecha 2027)"
+   "origen": "Excel Demandas 2027 (confirmado)"
   },
   {
    "cuenta": "Arminera",
    "mes": "11",
-   "demanda": "BAJA",
-   "etapa": "Comercialización",
+   "demanda": "OFF",
+   "etapa": "OFF",
    "acreditacion_activa": "No",
-   "origen": "Estimado con el patrón del Excel (fecha 2027)"
+   "origen": "Excel Demandas 2027 (confirmado)"
   },
   {
    "cuenta": "Arminera",
    "mes": "12",
    "demanda": "BAJA",
-   "etapa": "Comercialización",
+   "etapa": "",
    "acreditacion_activa": "No",
-   "origen": "Estimado con el patrón del Excel (fecha 2027)"
+   "origen": "Excel Demandas 2027 (confirmado)"
   },
   {
    "cuenta": "Hotelga",
@@ -523,7 +523,7 @@ window.DATA = {
    "demanda": "BAJA",
    "etapa": "Comercialización",
    "acreditacion_activa": "No",
-   "origen": "Excel"
+   "origen": "Excel Demandas 2027 (confirmado)"
   },
   {
    "cuenta": "Hotelga",
@@ -531,23 +531,23 @@ window.DATA = {
    "demanda": "BAJA",
    "etapa": "Comercialización",
    "acreditacion_activa": "No",
-   "origen": "Excel"
+   "origen": "Excel Demandas 2027 (confirmado)"
   },
   {
    "cuenta": "Hotelga",
    "mes": "3",
-   "demanda": "MEDIA",
+   "demanda": "BAJA",
    "etapa": "Comercialización",
    "acreditacion_activa": "No",
-   "origen": "Excel"
+   "origen": "Excel Demandas 2027 (confirmado)"
   },
   {
    "cuenta": "Hotelga",
    "mes": "4",
-   "demanda": "MEDIA",
+   "demanda": "BAJA",
    "etapa": "Comercialización",
    "acreditacion_activa": "No",
-   "origen": "Excel"
+   "origen": "Excel Demandas 2027 (confirmado)"
   },
   {
    "cuenta": "Hotelga",
@@ -555,7 +555,7 @@ window.DATA = {
    "demanda": "MEDIA",
    "etapa": "Comercialización",
    "acreditacion_activa": "No",
-   "origen": "Excel"
+   "origen": "Excel Demandas 2027 (confirmado)"
   },
   {
    "cuenta": "Hotelga",
@@ -563,7 +563,7 @@ window.DATA = {
    "demanda": "MEDIA",
    "etapa": "Mix convocatoria expositores / visitantes",
    "acreditacion_activa": "No",
-   "origen": "Excel"
+   "origen": "Excel Demandas 2027 (confirmado)"
   },
   {
    "cuenta": "Hotelga",
@@ -571,7 +571,7 @@ window.DATA = {
    "demanda": "ALTA",
    "etapa": "Mix convocatoria expositores / visitantes",
    "acreditacion_activa": "No",
-   "origen": "Excel"
+   "origen": "Excel Demandas 2027 (confirmado)"
   },
   {
    "cuenta": "Hotelga",
@@ -579,7 +579,7 @@ window.DATA = {
    "demanda": "ALTA",
    "etapa": "Mix convocatoria expositores / visitantes",
    "acreditacion_activa": "No",
-   "origen": "Excel"
+   "origen": "Excel Demandas 2027 (confirmado)"
   },
   {
    "cuenta": "Hotelga",
@@ -587,7 +587,7 @@ window.DATA = {
    "demanda": "PICO",
    "etapa": "Evento",
    "acreditacion_activa": "No",
-   "origen": "Excel"
+   "origen": "Excel Demandas 2027 (confirmado)"
   },
   {
    "cuenta": "Hotelga",
@@ -595,7 +595,7 @@ window.DATA = {
    "demanda": "BAJA",
    "etapa": "Post evento",
    "acreditacion_activa": "No",
-   "origen": "Excel"
+   "origen": "Excel Demandas 2027 (confirmado)"
   },
   {
    "cuenta": "Hotelga",
@@ -603,15 +603,15 @@ window.DATA = {
    "demanda": "BAJA",
    "etapa": "Post evento",
    "acreditacion_activa": "No",
-   "origen": "Excel"
+   "origen": "Excel Demandas 2027 (confirmado)"
   },
   {
    "cuenta": "Hotelga",
    "mes": "12",
    "demanda": "BAJA",
-   "etapa": "Comercialización",
+   "etapa": "",
    "acreditacion_activa": "No",
-   "origen": "Excel"
+   "origen": "Excel Demandas 2027 (confirmado)"
   },
   {
    "cuenta": "AOG",
@@ -619,7 +619,7 @@ window.DATA = {
    "demanda": "BAJA",
    "etapa": "Comercialización",
    "acreditacion_activa": "No",
-   "origen": "Estimado con el patrón del Excel (no figuraba)"
+   "origen": "Estimado (no figura en el Excel 2027)"
   },
   {
    "cuenta": "AOG",
@@ -627,7 +627,7 @@ window.DATA = {
    "demanda": "BAJA",
    "etapa": "Comercialización",
    "acreditacion_activa": "No",
-   "origen": "Estimado con el patrón del Excel (no figuraba)"
+   "origen": "Estimado (no figura en el Excel 2027)"
   },
   {
    "cuenta": "AOG",
@@ -635,7 +635,7 @@ window.DATA = {
    "demanda": "BAJA",
    "etapa": "Comercialización",
    "acreditacion_activa": "No",
-   "origen": "Estimado con el patrón del Excel (no figuraba)"
+   "origen": "Estimado (no figura en el Excel 2027)"
   },
   {
    "cuenta": "AOG",
@@ -643,7 +643,7 @@ window.DATA = {
    "demanda": "BAJA",
    "etapa": "Comercialización",
    "acreditacion_activa": "No",
-   "origen": "Estimado con el patrón del Excel (no figuraba)"
+   "origen": "Estimado (no figura en el Excel 2027)"
   },
   {
    "cuenta": "AOG",
@@ -651,7 +651,7 @@ window.DATA = {
    "demanda": "MEDIA",
    "etapa": "Comercialización",
    "acreditacion_activa": "No",
-   "origen": "Estimado con el patrón del Excel (no figuraba)"
+   "origen": "Estimado (no figura en el Excel 2027)"
   },
   {
    "cuenta": "AOG",
@@ -659,7 +659,7 @@ window.DATA = {
    "demanda": "MEDIA",
    "etapa": "Mix convocatoria expositores / visitantes",
    "acreditacion_activa": "No",
-   "origen": "Estimado con el patrón del Excel (no figuraba)"
+   "origen": "Estimado (no figura en el Excel 2027)"
   },
   {
    "cuenta": "AOG",
@@ -667,7 +667,7 @@ window.DATA = {
    "demanda": "ALTA",
    "etapa": "Mix convocatoria expositores / visitantes",
    "acreditacion_activa": "No",
-   "origen": "Estimado con el patrón del Excel (no figuraba)"
+   "origen": "Estimado (no figura en el Excel 2027)"
   },
   {
    "cuenta": "AOG",
@@ -675,7 +675,7 @@ window.DATA = {
    "demanda": "ALTA",
    "etapa": "Mix convocatoria expositores / visitantes",
    "acreditacion_activa": "No",
-   "origen": "Estimado con el patrón del Excel (no figuraba)"
+   "origen": "Estimado (no figura en el Excel 2027)"
   },
   {
    "cuenta": "AOG",
@@ -683,7 +683,7 @@ window.DATA = {
    "demanda": "PICO",
    "etapa": "Evento",
    "acreditacion_activa": "No",
-   "origen": "Estimado con el patrón del Excel (no figuraba)"
+   "origen": "Estimado (no figura en el Excel 2027)"
   },
   {
    "cuenta": "AOG",
@@ -691,7 +691,7 @@ window.DATA = {
    "demanda": "BAJA",
    "etapa": "Post evento",
    "acreditacion_activa": "No",
-   "origen": "Estimado con el patrón del Excel (no figuraba)"
+   "origen": "Estimado (no figura en el Excel 2027)"
   },
   {
    "cuenta": "AOG",
@@ -699,23 +699,23 @@ window.DATA = {
    "demanda": "BAJA",
    "etapa": "Post evento",
    "acreditacion_activa": "No",
-   "origen": "Estimado con el patrón del Excel (no figuraba)"
+   "origen": "Estimado (no figura en el Excel 2027)"
   },
   {
    "cuenta": "AOG",
    "mes": "12",
    "demanda": "BAJA",
-   "etapa": "Comercialización",
+   "etapa": "",
    "acreditacion_activa": "No",
-   "origen": "Estimado con el patrón del Excel (no figuraba)"
+   "origen": "Estimado (no figura en el Excel 2027)"
   },
   {
    "cuenta": "BIEL Light + Building",
    "mes": "1",
-   "demanda": "BAJA",
-   "etapa": "Comercialización",
+   "demanda": "OFF",
+   "etapa": "OFF",
    "acreditacion_activa": "No",
-   "origen": "Estimado con el patrón del Excel (fecha 2027)"
+   "origen": "Excel Demandas 2027 (confirmado)"
   },
   {
    "cuenta": "BIEL Light + Building",
@@ -723,7 +723,7 @@ window.DATA = {
    "demanda": "BAJA",
    "etapa": "Comercialización",
    "acreditacion_activa": "No",
-   "origen": "Estimado con el patrón del Excel (fecha 2027)"
+   "origen": "Excel Demandas 2027 (confirmado)"
   },
   {
    "cuenta": "BIEL Light + Building",
@@ -731,7 +731,7 @@ window.DATA = {
    "demanda": "BAJA",
    "etapa": "Comercialización",
    "acreditacion_activa": "No",
-   "origen": "Estimado con el patrón del Excel (fecha 2027)"
+   "origen": "Excel Demandas 2027 (confirmado)"
   },
   {
    "cuenta": "BIEL Light + Building",
@@ -739,15 +739,15 @@ window.DATA = {
    "demanda": "BAJA",
    "etapa": "Comercialización",
    "acreditacion_activa": "No",
-   "origen": "Estimado con el patrón del Excel (fecha 2027)"
+   "origen": "Excel Demandas 2027 (confirmado)"
   },
   {
    "cuenta": "BIEL Light + Building",
    "mes": "5",
-   "demanda": "BAJA",
+   "demanda": "MEDIA",
    "etapa": "Comercialización",
    "acreditacion_activa": "No",
-   "origen": "Estimado con el patrón del Excel (fecha 2027)"
+   "origen": "Excel Demandas 2027 (confirmado)"
   },
   {
    "cuenta": "BIEL Light + Building",
@@ -755,7 +755,7 @@ window.DATA = {
    "demanda": "MEDIA",
    "etapa": "Comercialización",
    "acreditacion_activa": "No",
-   "origen": "Estimado con el patrón del Excel (fecha 2027)"
+   "origen": "Excel Demandas 2027 (confirmado)"
   },
   {
    "cuenta": "BIEL Light + Building",
@@ -763,7 +763,7 @@ window.DATA = {
    "demanda": "MEDIA",
    "etapa": "Mix convocatoria expositores / visitantes",
    "acreditacion_activa": "No",
-   "origen": "Estimado con el patrón del Excel (fecha 2027)"
+   "origen": "Excel Demandas 2027 (confirmado)"
   },
   {
    "cuenta": "BIEL Light + Building",
@@ -771,7 +771,7 @@ window.DATA = {
    "demanda": "ALTA",
    "etapa": "Mix convocatoria expositores / visitantes",
    "acreditacion_activa": "No",
-   "origen": "Estimado con el patrón del Excel (fecha 2027)"
+   "origen": "Excel Demandas 2027 (confirmado)"
   },
   {
    "cuenta": "BIEL Light + Building",
@@ -779,7 +779,7 @@ window.DATA = {
    "demanda": "ALTA",
    "etapa": "Mix convocatoria expositores / visitantes",
    "acreditacion_activa": "No",
-   "origen": "Estimado con el patrón del Excel (fecha 2027)"
+   "origen": "Excel Demandas 2027 (confirmado)"
   },
   {
    "cuenta": "BIEL Light + Building",
@@ -787,15 +787,15 @@ window.DATA = {
    "demanda": "PICO",
    "etapa": "Evento",
    "acreditacion_activa": "No",
-   "origen": "Estimado con el patrón del Excel (fecha 2027)"
+   "origen": "Excel Demandas 2027 (confirmado)"
   },
   {
    "cuenta": "BIEL Light + Building",
    "mes": "11",
-   "demanda": "BAJA",
+   "demanda": "MEDIA",
    "etapa": "Post evento",
    "acreditacion_activa": "No",
-   "origen": "Estimado con el patrón del Excel (fecha 2027)"
+   "origen": "Excel Demandas 2027 (confirmado)"
   },
   {
    "cuenta": "BIEL Light + Building",
@@ -803,15 +803,15 @@ window.DATA = {
    "demanda": "BAJA",
    "etapa": "Post evento",
    "acreditacion_activa": "No",
-   "origen": "Estimado con el patrón del Excel (fecha 2027)"
+   "origen": "Excel Demandas 2027 (confirmado)"
   },
   {
    "cuenta": "ExpoFerretera",
    "mes": "1",
-   "demanda": "BAJA",
-   "etapa": "Comercialización",
+   "demanda": "OFF",
+   "etapa": "OFF",
    "acreditacion_activa": "No",
-   "origen": "Estimado con el patrón del Excel (fecha 2027)"
+   "origen": "Excel Demandas 2027 (confirmado)"
   },
   {
    "cuenta": "ExpoFerretera",
@@ -819,7 +819,7 @@ window.DATA = {
    "demanda": "BAJA",
    "etapa": "Comercialización",
    "acreditacion_activa": "No",
-   "origen": "Estimado con el patrón del Excel (fecha 2027)"
+   "origen": "Excel Demandas 2027 (confirmado)"
   },
   {
    "cuenta": "ExpoFerretera",
@@ -827,7 +827,7 @@ window.DATA = {
    "demanda": "BAJA",
    "etapa": "Comercialización",
    "acreditacion_activa": "No",
-   "origen": "Estimado con el patrón del Excel (fecha 2027)"
+   "origen": "Excel Demandas 2027 (confirmado)"
   },
   {
    "cuenta": "ExpoFerretera",
@@ -835,15 +835,15 @@ window.DATA = {
    "demanda": "BAJA",
    "etapa": "Comercialización",
    "acreditacion_activa": "No",
-   "origen": "Estimado con el patrón del Excel (fecha 2027)"
+   "origen": "Excel Demandas 2027 (confirmado)"
   },
   {
    "cuenta": "ExpoFerretera",
    "mes": "5",
-   "demanda": "BAJA",
+   "demanda": "MEDIA",
    "etapa": "Comercialización",
    "acreditacion_activa": "No",
-   "origen": "Estimado con el patrón del Excel (fecha 2027)"
+   "origen": "Excel Demandas 2027 (confirmado)"
   },
   {
    "cuenta": "ExpoFerretera",
@@ -851,7 +851,7 @@ window.DATA = {
    "demanda": "MEDIA",
    "etapa": "Comercialización",
    "acreditacion_activa": "No",
-   "origen": "Estimado con el patrón del Excel (fecha 2027)"
+   "origen": "Excel Demandas 2027 (confirmado)"
   },
   {
    "cuenta": "ExpoFerretera",
@@ -859,7 +859,7 @@ window.DATA = {
    "demanda": "MEDIA",
    "etapa": "Mix convocatoria expositores / visitantes",
    "acreditacion_activa": "No",
-   "origen": "Estimado con el patrón del Excel (fecha 2027)"
+   "origen": "Excel Demandas 2027 (confirmado)"
   },
   {
    "cuenta": "ExpoFerretera",
@@ -867,7 +867,7 @@ window.DATA = {
    "demanda": "ALTA",
    "etapa": "Mix convocatoria expositores / visitantes",
    "acreditacion_activa": "No",
-   "origen": "Estimado con el patrón del Excel (fecha 2027)"
+   "origen": "Excel Demandas 2027 (confirmado)"
   },
   {
    "cuenta": "ExpoFerretera",
@@ -875,7 +875,7 @@ window.DATA = {
    "demanda": "ALTA",
    "etapa": "Mix convocatoria expositores / visitantes",
    "acreditacion_activa": "No",
-   "origen": "Estimado con el patrón del Excel (fecha 2027)"
+   "origen": "Excel Demandas 2027 (confirmado)"
   },
   {
    "cuenta": "ExpoFerretera",
@@ -883,15 +883,15 @@ window.DATA = {
    "demanda": "PICO",
    "etapa": "Evento",
    "acreditacion_activa": "No",
-   "origen": "Estimado con el patrón del Excel (fecha 2027)"
+   "origen": "Excel Demandas 2027 (confirmado)"
   },
   {
    "cuenta": "ExpoFerretera",
    "mes": "11",
-   "demanda": "BAJA",
+   "demanda": "MEDIA",
    "etapa": "Post evento",
    "acreditacion_activa": "No",
-   "origen": "Estimado con el patrón del Excel (fecha 2027)"
+   "origen": "Excel Demandas 2027 (confirmado)"
   },
   {
    "cuenta": "ExpoFerretera",
@@ -899,7 +899,7 @@ window.DATA = {
    "demanda": "BAJA",
    "etapa": "Post evento",
    "acreditacion_activa": "No",
-   "origen": "Estimado con el patrón del Excel (fecha 2027)"
+   "origen": "Excel Demandas 2027 (confirmado)"
   },
   {
    "cuenta": "Salón Moto",
@@ -907,7 +907,7 @@ window.DATA = {
    "demanda": "OFF",
    "etapa": "OFF",
    "acreditacion_activa": "No",
-   "origen": "Estimado con el patrón del Excel (figuraba OFF)"
+   "origen": "Excel Demandas 2027 (confirmado)"
   },
   {
    "cuenta": "Salón Moto",
@@ -915,7 +915,7 @@ window.DATA = {
    "demanda": "OFF",
    "etapa": "OFF",
    "acreditacion_activa": "No",
-   "origen": "Estimado con el patrón del Excel (figuraba OFF)"
+   "origen": "Excel Demandas 2027 (confirmado)"
   },
   {
    "cuenta": "Salón Moto",
@@ -923,7 +923,7 @@ window.DATA = {
    "demanda": "OFF",
    "etapa": "OFF",
    "acreditacion_activa": "No",
-   "origen": "Estimado con el patrón del Excel (figuraba OFF)"
+   "origen": "Excel Demandas 2027 (confirmado)"
   },
   {
    "cuenta": "Salón Moto",
@@ -931,7 +931,7 @@ window.DATA = {
    "demanda": "OFF",
    "etapa": "OFF",
    "acreditacion_activa": "No",
-   "origen": "Estimado con el patrón del Excel (figuraba OFF)"
+   "origen": "Excel Demandas 2027 (confirmado)"
   },
   {
    "cuenta": "Salón Moto",
@@ -939,7 +939,7 @@ window.DATA = {
    "demanda": "OFF",
    "etapa": "OFF",
    "acreditacion_activa": "No",
-   "origen": "Estimado con el patrón del Excel (figuraba OFF)"
+   "origen": "Excel Demandas 2027 (confirmado)"
   },
   {
    "cuenta": "Salón Moto",
@@ -947,127 +947,127 @@ window.DATA = {
    "demanda": "OFF",
    "etapa": "OFF",
    "acreditacion_activa": "No",
-   "origen": "Estimado con el patrón del Excel (figuraba OFF)"
+   "origen": "Excel Demandas 2027 (confirmado)"
   },
   {
    "cuenta": "Salón Moto",
    "mes": "7",
-   "demanda": "MEDIA",
-   "etapa": "Comercialización",
+   "demanda": "OFF",
+   "etapa": "OFF",
    "acreditacion_activa": "No",
-   "origen": "Estimado con el patrón del Excel (figuraba OFF)"
+   "origen": "Excel Demandas 2027 (confirmado)"
   },
   {
    "cuenta": "Salón Moto",
    "mes": "8",
-   "demanda": "MEDIA",
-   "etapa": "Mix convocatoria expositores / visitantes",
+   "demanda": "OFF",
+   "etapa": "OFF",
    "acreditacion_activa": "No",
-   "origen": "Estimado con el patrón del Excel (figuraba OFF)"
+   "origen": "Excel Demandas 2027 (confirmado)"
   },
   {
    "cuenta": "Salón Moto",
    "mes": "9",
-   "demanda": "ALTA",
-   "etapa": "Mix convocatoria expositores / visitantes",
+   "demanda": "OFF",
+   "etapa": "OFF",
    "acreditacion_activa": "No",
-   "origen": "Estimado con el patrón del Excel (figuraba OFF)"
+   "origen": "Excel Demandas 2027 (confirmado)"
   },
   {
    "cuenta": "Salón Moto",
    "mes": "10",
-   "demanda": "ALTA",
-   "etapa": "Mix convocatoria expositores / visitantes",
+   "demanda": "OFF",
+   "etapa": "OFF",
    "acreditacion_activa": "No",
-   "origen": "Estimado con el patrón del Excel (figuraba OFF)"
+   "origen": "Excel Demandas 2027 (confirmado)"
   },
   {
    "cuenta": "Salón Moto",
    "mes": "11",
+   "demanda": "OFF",
+   "etapa": "OFF",
+   "acreditacion_activa": "No",
+   "origen": "Excel Demandas 2027 (confirmado)"
+  },
+  {
+   "cuenta": "Salón Moto",
+   "mes": "12",
+   "demanda": "OFF",
+   "etapa": "OFF",
+   "acreditacion_activa": "No",
+   "origen": "Excel Demandas 2027 (confirmado)"
+  },
+  {
+   "cuenta": "CMDC",
+   "mes": "1",
+   "demanda": "BAJA",
+   "etapa": "A definir (fecha TBC)",
+   "acreditacion_activa": "No",
+   "origen": "Excel Demandas 2027 (confirmado) (provisorio, fecha TBC)"
+  },
+  {
+   "cuenta": "CMDC",
+   "mes": "2",
+   "demanda": "BAJA",
+   "etapa": "A definir (fecha TBC)",
+   "acreditacion_activa": "No",
+   "origen": "Excel Demandas 2027 (confirmado) (provisorio, fecha TBC)"
+  },
+  {
+   "cuenta": "CMDC",
+   "mes": "3",
+   "demanda": "BAJA",
+   "etapa": "A definir (fecha TBC)",
+   "acreditacion_activa": "No",
+   "origen": "Excel Demandas 2027 (confirmado) (provisorio, fecha TBC)"
+  },
+  {
+   "cuenta": "CMDC",
+   "mes": "4",
+   "demanda": "MEDIA",
+   "etapa": "A definir (fecha TBC)",
+   "acreditacion_activa": "No",
+   "origen": "Excel Demandas 2027 (confirmado) (provisorio, fecha TBC)"
+  },
+  {
+   "cuenta": "CMDC",
+   "mes": "5",
+   "demanda": "MEDIA",
+   "etapa": "A definir (fecha TBC)",
+   "acreditacion_activa": "No",
+   "origen": "Excel Demandas 2027 (confirmado) (provisorio, fecha TBC)"
+  },
+  {
+   "cuenta": "CMDC",
+   "mes": "6",
+   "demanda": "MEDIA",
+   "etapa": "A definir (fecha TBC)",
+   "acreditacion_activa": "No",
+   "origen": "Excel Demandas 2027 (confirmado) (provisorio, fecha TBC)"
+  },
+  {
+   "cuenta": "CMDC",
+   "mes": "7",
+   "demanda": "ALTA",
+   "etapa": "A definir (fecha TBC)",
+   "acreditacion_activa": "No",
+   "origen": "Excel Demandas 2027 (confirmado) (provisorio, fecha TBC)"
+  },
+  {
+   "cuenta": "CMDC",
+   "mes": "8",
+   "demanda": "ALTA",
+   "etapa": "A definir (fecha TBC)",
+   "acreditacion_activa": "No",
+   "origen": "Excel Demandas 2027 (confirmado) (provisorio, fecha TBC)"
+  },
+  {
+   "cuenta": "CMDC",
+   "mes": "9",
    "demanda": "PICO",
-   "etapa": "Evento",
-   "acreditacion_activa": "No",
-   "origen": "Estimado con el patrón del Excel (figuraba OFF)"
-  },
-  {
-   "cuenta": "Salón Moto",
-   "mes": "12",
-   "demanda": "BAJA",
-   "etapa": "Post evento",
-   "acreditacion_activa": "No",
-   "origen": "Estimado con el patrón del Excel (figuraba OFF)"
-  },
-  {
-   "cuenta": "CMDC",
-   "mes": "1",
-   "demanda": "MEDIA",
    "etapa": "A definir (fecha TBC)",
    "acreditacion_activa": "No",
-   "origen": "Excel (provisorio, fecha TBC)"
-  },
-  {
-   "cuenta": "CMDC",
-   "mes": "2",
-   "demanda": "MEDIA",
-   "etapa": "A definir (fecha TBC)",
-   "acreditacion_activa": "No",
-   "origen": "Excel (provisorio, fecha TBC)"
-  },
-  {
-   "cuenta": "CMDC",
-   "mes": "3",
-   "demanda": "MEDIA",
-   "etapa": "A definir (fecha TBC)",
-   "acreditacion_activa": "No",
-   "origen": "Excel (provisorio, fecha TBC)"
-  },
-  {
-   "cuenta": "CMDC",
-   "mes": "4",
-   "demanda": "MEDIA",
-   "etapa": "A definir (fecha TBC)",
-   "acreditacion_activa": "No",
-   "origen": "Excel (provisorio, fecha TBC)"
-  },
-  {
-   "cuenta": "CMDC",
-   "mes": "5",
-   "demanda": "MEDIA",
-   "etapa": "A definir (fecha TBC)",
-   "acreditacion_activa": "No",
-   "origen": "Excel (provisorio, fecha TBC)"
-  },
-  {
-   "cuenta": "CMDC",
-   "mes": "6",
-   "demanda": "MEDIA",
-   "etapa": "A definir (fecha TBC)",
-   "acreditacion_activa": "No",
-   "origen": "Excel (provisorio, fecha TBC)"
-  },
-  {
-   "cuenta": "CMDC",
-   "mes": "7",
-   "demanda": "ALTA",
-   "etapa": "A definir (fecha TBC)",
-   "acreditacion_activa": "No",
-   "origen": "Excel (provisorio, fecha TBC)"
-  },
-  {
-   "cuenta": "CMDC",
-   "mes": "8",
-   "demanda": "ALTA",
-   "etapa": "A definir (fecha TBC)",
-   "acreditacion_activa": "No",
-   "origen": "Excel (provisorio, fecha TBC)"
-  },
-  {
-   "cuenta": "CMDC",
-   "mes": "9",
-   "demanda": "PICO",
-   "etapa": "A definir (fecha TBC)",
-   "acreditacion_activa": "No",
-   "origen": "Excel (provisorio, fecha TBC)"
+   "origen": "Excel Demandas 2027 (confirmado) (provisorio, fecha TBC)"
   },
   {
    "cuenta": "CMDC",
@@ -1075,7 +1075,7 @@ window.DATA = {
    "demanda": "MEDIA",
    "etapa": "A definir (fecha TBC)",
    "acreditacion_activa": "No",
-   "origen": "Excel (provisorio, fecha TBC)"
+   "origen": "Excel Demandas 2027 (confirmado) (provisorio, fecha TBC)"
   },
   {
    "cuenta": "CMDC",
@@ -1083,7 +1083,7 @@ window.DATA = {
    "demanda": "BAJA",
    "etapa": "A definir (fecha TBC)",
    "acreditacion_activa": "No",
-   "origen": "Excel (provisorio, fecha TBC)"
+   "origen": "Excel Demandas 2027 (confirmado) (provisorio, fecha TBC)"
   },
   {
    "cuenta": "CMDC",
@@ -1091,298 +1091,338 @@ window.DATA = {
    "demanda": "BAJA",
    "etapa": "A definir (fecha TBC)",
    "acreditacion_activa": "No",
-   "origen": "Excel (provisorio, fecha TBC)"
+   "origen": "Excel Demandas 2027 (confirmado) (provisorio, fecha TBC)"
   },
   {
    "cuenta": "Automechanika",
    "mes": "1",
-   "demanda": "BAJA",
-   "etapa": "Año sin expo, fidelización",
+   "demanda": "OFF",
+   "etapa": "OFF",
    "acreditacion_activa": "No",
-   "origen": "Ajustado: año sin expo (edición abril 2028)"
+   "origen": "Excel Demandas 2027 (confirmado)"
   },
   {
    "cuenta": "Automechanika",
    "mes": "2",
-   "demanda": "BAJA",
-   "etapa": "Año sin expo, fidelización",
+   "demanda": "OFF",
+   "etapa": "OFF",
    "acreditacion_activa": "No",
-   "origen": "Ajustado: año sin expo (edición abril 2028)"
+   "origen": "Excel Demandas 2027 (confirmado)"
   },
   {
    "cuenta": "Automechanika",
    "mes": "3",
-   "demanda": "BAJA",
-   "etapa": "Año sin expo, fidelización",
+   "demanda": "OFF",
+   "etapa": "OFF",
    "acreditacion_activa": "No",
-   "origen": "Ajustado: año sin expo (edición abril 2028)"
+   "origen": "Excel Demandas 2027 (confirmado)"
   },
   {
    "cuenta": "Automechanika",
    "mes": "4",
-   "demanda": "BAJA",
-   "etapa": "Año sin expo, fidelización",
+   "demanda": "OFF",
+   "etapa": "OFF",
    "acreditacion_activa": "No",
-   "origen": "Ajustado: año sin expo (edición abril 2028)"
+   "origen": "Excel Demandas 2027 (confirmado)"
   },
   {
    "cuenta": "Automechanika",
    "mes": "5",
-   "demanda": "BAJA",
-   "etapa": "Año sin expo, fidelización",
+   "demanda": "OFF",
+   "etapa": "OFF",
    "acreditacion_activa": "No",
-   "origen": "Ajustado: año sin expo (edición abril 2028)"
+   "origen": "Excel Demandas 2027 (confirmado)"
   },
   {
    "cuenta": "Automechanika",
    "mes": "6",
-   "demanda": "BAJA",
-   "etapa": "Año sin expo, fidelización",
+   "demanda": "OFF",
+   "etapa": "OFF",
    "acreditacion_activa": "No",
-   "origen": "Ajustado: año sin expo (edición abril 2028)"
+   "origen": "Excel Demandas 2027 (confirmado)"
   },
   {
    "cuenta": "Automechanika",
    "mes": "7",
-   "demanda": "BAJA",
-   "etapa": "Año sin expo, fidelización",
+   "demanda": "OFF",
+   "etapa": "OFF",
    "acreditacion_activa": "No",
-   "origen": "Ajustado: año sin expo (edición abril 2028)"
+   "origen": "Excel Demandas 2027 (confirmado)"
   },
   {
    "cuenta": "Automechanika",
    "mes": "8",
-   "demanda": "BAJA",
-   "etapa": "Año sin expo, fidelización",
+   "demanda": "OFF",
+   "etapa": "OFF",
    "acreditacion_activa": "No",
-   "origen": "Ajustado: año sin expo (edición abril 2028)"
+   "origen": "Excel Demandas 2027 (confirmado)"
   },
   {
    "cuenta": "Automechanika",
    "mes": "9",
    "demanda": "BAJA",
-   "etapa": "Año sin expo, fidelización",
+   "etapa": "Sin expo 2027",
    "acreditacion_activa": "No",
-   "origen": "Ajustado: año sin expo (edición abril 2028)"
+   "origen": "Excel Demandas 2027 (confirmado)"
   },
   {
    "cuenta": "Automechanika",
    "mes": "10",
-   "demanda": "BAJA",
-   "etapa": "Año sin expo, fidelización",
+   "demanda": "MEDIA",
+   "etapa": "Sin expo 2027",
    "acreditacion_activa": "No",
-   "origen": "Ajustado: año sin expo (edición abril 2028)"
+   "origen": "Excel Demandas 2027 (confirmado)"
   },
   {
    "cuenta": "Automechanika",
    "mes": "11",
-   "demanda": "BAJA",
-   "etapa": "Año sin expo, fidelización",
+   "demanda": "MEDIA",
+   "etapa": "Sin expo 2027",
    "acreditacion_activa": "No",
-   "origen": "Ajustado: año sin expo (edición abril 2028)"
+   "origen": "Excel Demandas 2027 (confirmado)"
   },
   {
    "cuenta": "Automechanika",
    "mes": "12",
    "demanda": "BAJA",
-   "etapa": "Año sin expo, fidelización",
+   "etapa": "Sin expo 2027",
    "acreditacion_activa": "No",
-   "origen": "Ajustado: año sin expo (edición abril 2028)"
+   "origen": "Excel Demandas 2027 (confirmado)"
   },
   {
    "cuenta": "Intersec",
    "mes": "1",
-   "demanda": "BAJA",
-   "etapa": "Año sin expo, fidelización",
+   "demanda": "OFF",
+   "etapa": "OFF",
    "acreditacion_activa": "No",
-   "origen": "Ajustado: año sin expo (edición 2028)"
+   "origen": "Excel Demandas 2027 (confirmado)"
   },
   {
    "cuenta": "Intersec",
    "mes": "2",
-   "demanda": "BAJA",
-   "etapa": "Año sin expo, fidelización",
+   "demanda": "OFF",
+   "etapa": "OFF",
    "acreditacion_activa": "No",
-   "origen": "Ajustado: año sin expo (edición 2028)"
+   "origen": "Excel Demandas 2027 (confirmado)"
   },
   {
    "cuenta": "Intersec",
    "mes": "3",
-   "demanda": "BAJA",
-   "etapa": "Año sin expo, fidelización",
+   "demanda": "OFF",
+   "etapa": "OFF",
    "acreditacion_activa": "No",
-   "origen": "Ajustado: año sin expo (edición 2028)"
+   "origen": "Excel Demandas 2027 (confirmado)"
   },
   {
    "cuenta": "Intersec",
    "mes": "4",
-   "demanda": "BAJA",
-   "etapa": "Año sin expo, fidelización",
+   "demanda": "OFF",
+   "etapa": "OFF",
    "acreditacion_activa": "No",
-   "origen": "Ajustado: año sin expo (edición 2028)"
+   "origen": "Excel Demandas 2027 (confirmado)"
   },
   {
    "cuenta": "Intersec",
    "mes": "5",
-   "demanda": "BAJA",
-   "etapa": "Año sin expo, fidelización",
+   "demanda": "OFF",
+   "etapa": "OFF",
    "acreditacion_activa": "No",
-   "origen": "Ajustado: año sin expo (edición 2028)"
+   "origen": "Excel Demandas 2027 (confirmado)"
   },
   {
    "cuenta": "Intersec",
    "mes": "6",
-   "demanda": "BAJA",
-   "etapa": "Año sin expo, fidelización",
+   "demanda": "OFF",
+   "etapa": "OFF",
    "acreditacion_activa": "No",
-   "origen": "Ajustado: año sin expo (edición 2028)"
+   "origen": "Excel Demandas 2027 (confirmado)"
   },
   {
    "cuenta": "Intersec",
    "mes": "7",
-   "demanda": "BAJA",
-   "etapa": "Año sin expo, fidelización",
+   "demanda": "OFF",
+   "etapa": "OFF",
    "acreditacion_activa": "No",
-   "origen": "Ajustado: año sin expo (edición 2028)"
+   "origen": "Excel Demandas 2027 (confirmado)"
   },
   {
    "cuenta": "Intersec",
    "mes": "8",
-   "demanda": "BAJA",
-   "etapa": "Año sin expo, fidelización",
+   "demanda": "OFF",
+   "etapa": "OFF",
    "acreditacion_activa": "No",
-   "origen": "Ajustado: año sin expo (edición 2028)"
+   "origen": "Excel Demandas 2027 (confirmado)"
   },
   {
    "cuenta": "Intersec",
    "mes": "9",
-   "demanda": "BAJA",
-   "etapa": "Año sin expo, fidelización",
+   "demanda": "OFF",
+   "etapa": "OFF",
    "acreditacion_activa": "No",
-   "origen": "Ajustado: año sin expo (edición 2028)"
+   "origen": "Excel Demandas 2027 (confirmado)"
   },
   {
    "cuenta": "Intersec",
    "mes": "10",
    "demanda": "BAJA",
-   "etapa": "Año sin expo, fidelización",
+   "etapa": "Sin expo 2027",
    "acreditacion_activa": "No",
-   "origen": "Ajustado: año sin expo (edición 2028)"
+   "origen": "Excel Demandas 2027 (confirmado)"
   },
   {
    "cuenta": "Intersec",
    "mes": "11",
    "demanda": "BAJA",
-   "etapa": "Año sin expo, fidelización",
+   "etapa": "Sin expo 2027",
    "acreditacion_activa": "No",
-   "origen": "Ajustado: año sin expo (edición 2028)"
+   "origen": "Excel Demandas 2027 (confirmado)"
   },
   {
    "cuenta": "Intersec",
    "mes": "12",
    "demanda": "BAJA",
-   "etapa": "Año sin expo, fidelización",
+   "etapa": "Sin expo 2027",
    "acreditacion_activa": "No",
-   "origen": "Ajustado: año sin expo (edición 2028)"
+   "origen": "Excel Demandas 2027 (confirmado)"
   },
   {
    "cuenta": "Tecno Fidta",
    "mes": "1",
-   "demanda": "BAJA",
-   "etapa": "Año sin expo, fidelización",
+   "demanda": "OFF",
+   "etapa": "OFF",
    "acreditacion_activa": "No",
-   "origen": "Ajustado: año sin expo (edición 2028)"
+   "origen": "Excel Demandas 2027 (confirmado)"
   },
   {
    "cuenta": "Tecno Fidta",
    "mes": "2",
-   "demanda": "BAJA",
-   "etapa": "Año sin expo, fidelización",
+   "demanda": "OFF",
+   "etapa": "OFF",
    "acreditacion_activa": "No",
-   "origen": "Ajustado: año sin expo (edición 2028)"
+   "origen": "Excel Demandas 2027 (confirmado)"
   },
   {
    "cuenta": "Tecno Fidta",
    "mes": "3",
-   "demanda": "BAJA",
-   "etapa": "Año sin expo, fidelización",
+   "demanda": "OFF",
+   "etapa": "OFF",
    "acreditacion_activa": "No",
-   "origen": "Ajustado: año sin expo (edición 2028)"
+   "origen": "Excel Demandas 2027 (confirmado)"
   },
   {
    "cuenta": "Tecno Fidta",
    "mes": "4",
-   "demanda": "BAJA",
-   "etapa": "Año sin expo, fidelización",
+   "demanda": "OFF",
+   "etapa": "OFF",
    "acreditacion_activa": "No",
-   "origen": "Ajustado: año sin expo (edición 2028)"
+   "origen": "Excel Demandas 2027 (confirmado)"
   },
   {
    "cuenta": "Tecno Fidta",
    "mes": "5",
-   "demanda": "BAJA",
-   "etapa": "Año sin expo, fidelización",
+   "demanda": "OFF",
+   "etapa": "OFF",
    "acreditacion_activa": "No",
-   "origen": "Ajustado: año sin expo (edición 2028)"
+   "origen": "Excel Demandas 2027 (confirmado)"
   },
   {
    "cuenta": "Tecno Fidta",
    "mes": "6",
-   "demanda": "BAJA",
-   "etapa": "Año sin expo, fidelización",
+   "demanda": "OFF",
+   "etapa": "OFF",
    "acreditacion_activa": "No",
-   "origen": "Ajustado: año sin expo (edición 2028)"
+   "origen": "Excel Demandas 2027 (confirmado)"
   },
   {
    "cuenta": "Tecno Fidta",
    "mes": "7",
-   "demanda": "BAJA",
-   "etapa": "Año sin expo, fidelización",
+   "demanda": "OFF",
+   "etapa": "OFF",
    "acreditacion_activa": "No",
-   "origen": "Ajustado: año sin expo (edición 2028)"
+   "origen": "Excel Demandas 2027 (confirmado)"
   },
   {
    "cuenta": "Tecno Fidta",
    "mes": "8",
-   "demanda": "BAJA",
-   "etapa": "Año sin expo, fidelización",
+   "demanda": "OFF",
+   "etapa": "OFF",
    "acreditacion_activa": "No",
-   "origen": "Ajustado: año sin expo (edición 2028)"
+   "origen": "Excel Demandas 2027 (confirmado)"
   },
   {
    "cuenta": "Tecno Fidta",
    "mes": "9",
-   "demanda": "BAJA",
-   "etapa": "Año sin expo, fidelización",
+   "demanda": "OFF",
+   "etapa": "OFF",
    "acreditacion_activa": "No",
-   "origen": "Ajustado: año sin expo (edición 2028)"
+   "origen": "Excel Demandas 2027 (confirmado)"
   },
   {
    "cuenta": "Tecno Fidta",
    "mes": "10",
-   "demanda": "BAJA",
-   "etapa": "Año sin expo, fidelización",
+   "demanda": "OFF",
+   "etapa": "OFF",
    "acreditacion_activa": "No",
-   "origen": "Ajustado: año sin expo (edición 2028)"
+   "origen": "Excel Demandas 2027 (confirmado)"
   },
   {
    "cuenta": "Tecno Fidta",
    "mes": "11",
-   "demanda": "BAJA",
-   "etapa": "Año sin expo, fidelización",
+   "demanda": "OFF",
+   "etapa": "OFF",
    "acreditacion_activa": "No",
-   "origen": "Ajustado: año sin expo (edición 2028)"
+   "origen": "Excel Demandas 2027 (confirmado)"
   },
   {
    "cuenta": "Tecno Fidta",
    "mes": "12",
    "demanda": "BAJA",
-   "etapa": "Año sin expo, fidelización",
+   "etapa": "Sin expo 2027",
    "acreditacion_activa": "No",
-   "origen": "Ajustado: año sin expo (edición 2028)"
+   "origen": "Excel Demandas 2027 (confirmado)"
   }
  ],
  "agenda": [
+  {
+   "id": "carnaval",
+   "nombre": "Finde XXL de Carnaval",
+   "corto": "Carnaval",
+   "inicio": "2027-02-06",
+   "fin": "2027-02-09",
+   "tipo": "Feriado / finde largo",
+   "estado": "Confirmada por ley",
+   "nota": "4 días, de sábado 6 a martes 9."
+  },
+  {
+   "id": "semanasanta",
+   "nombre": "Finde XXL de Semana Santa",
+   "corto": "Semana Santa",
+   "inicio": "2027-03-24",
+   "fin": "2027-03-28",
+   "tipo": "Feriado / finde largo",
+   "estado": "Confirmada por ley",
+   "nota": "Hasta 5 días: feriado del 24 (Memoria), Jueves Santo no laborable y Viernes Santo. Cae en plena campaña de Emitex."
+  },
+  {
+   "id": "malvinas",
+   "nombre": "Finde largo de Malvinas",
+   "corto": "Malvinas",
+   "inicio": "2027-04-02",
+   "fin": "2027-04-04",
+   "tipo": "Feriado / finde largo",
+   "estado": "Confirmada por ley",
+   "nota": "3 días, a 9 días de Emitex: semana clave para la convocatoria de visitantes."
+  },
+  {
+   "id": "vinvierno",
+   "nombre": "Vacaciones de invierno (CABA y PBA)",
+   "corto": "Vacaciones de invierno",
+   "inicio": "2027-07-19",
+   "fin": "2027-07-30",
+   "tipo": "Vacaciones escolares",
+   "estado": "Estimada",
+   "nota": "Estimadas a partir de 2026 (20 al 31 de julio en CABA y PBA). El calendario escolar 2027 todavía no está publicado."
+  },
   {
    "id": "paso",
    "nombre": "PASO (si se realizan)",
@@ -1392,6 +1432,16 @@ window.DATA = {
    "tipo": "Electoral",
    "estado": "A confirmar",
    "nota": "Segundo domingo de agosto. El Gobierno impulsa suspenderlas; sin PASO, agosto igual es el mes de inscripción de alianzas y candidaturas."
+  },
+  {
+   "id": "sanmartin",
+   "nombre": "Finde largo de San Martín",
+   "corto": "San Martín",
+   "inicio": "2027-08-14",
+   "fin": "2027-08-16",
+   "tipo": "Feriado / finde largo",
+   "estado": "Confirmada por ley",
+   "nota": "3 días, dos semanas antes de Hotelga."
   },
   {
    "id": "travelsale",
@@ -1414,6 +1464,26 @@ window.DATA = {
    "nota": "Por ley arranca 35 días antes de la elección. Alta saturación de medios y pauta."
   },
   {
+   "id": "springbreak",
+   "nombre": "Spring break (colegios bilingües)",
+   "corto": "Spring break",
+   "inicio": "2027-09-20",
+   "fin": "2027-09-24",
+   "tipo": "Vacaciones escolares",
+   "estado": "Estimada",
+   "nota": "Semana de la primavera en colegios bilingües de CABA y GBA, fuera del calendario oficial. En 2025 fue del 15 al 19 de septiembre; 2027 estimado en la semana del Día del Estudiante. Coincide con AOG."
+  },
+  {
+   "id": "diversidad",
+   "nombre": "Finde largo de la Diversidad Cultural",
+   "corto": "Diversidad Cultural",
+   "inicio": "2027-10-09",
+   "fin": "2027-10-11",
+   "tipo": "Feriado / finde largo",
+   "estado": "Confirmada por ley",
+   "nota": "3 días, a 9 días de BIEL Light + Building y ExpoFerretera."
+  },
+  {
    "id": "veda",
    "nombre": "Veda electoral",
    "corto": "Veda",
@@ -1434,6 +1504,26 @@ window.DATA = {
    "nota": "Cuarto domingo de octubre (Código Electoral Nacional)."
   },
   {
+   "id": "cyber",
+   "nombre": "CyberMonday 2027",
+   "corto": "CyberMonday",
+   "inicio": "2027-11-01",
+   "fin": "2027-11-03",
+   "tipo": "Comercial / e-commerce",
+   "estado": "Estimada",
+   "nota": "Organiza la CACE. Ediciones 2025 (3 al 5 nov) y 2026 (2 al 4 nov); fecha 2027 sin confirmar. Alta saturación de pauta digital."
+  },
+  {
+   "id": "alimenta",
+   "nombre": "Argentina Alimenta 2027",
+   "corto": "Argentina Alimenta",
+   "inicio": "2027-11-16",
+   "fin": "2027-11-18",
+   "tipo": "Sector / exposición externa",
+   "estado": "Estimada",
+   "nota": "Exposición internacional de alimentos y bebidas en La Rural (La Rural, Fira Barcelona, COPAL y PROMArgentina). Primera edición: 17 al 19 de noviembre de 2026; fecha 2027 sin confirmar. Referencia para Hotelga y CMDC."
+  },
+  {
    "id": "balotaje",
    "nombre": "Balotaje (eventual)",
    "corto": "Balotaje",
@@ -1442,6 +1532,16 @@ window.DATA = {
    "tipo": "Electoral",
    "estado": "Estimada",
    "nota": "Solo si no hay ganador en primera vuelta; fecha estimada 4 semanas después."
+  },
+  {
+   "id": "blackfriday",
+   "nombre": "Black Friday 2027",
+   "corto": "Black Friday",
+   "inicio": "2027-11-26",
+   "fin": "2027-11-26",
+   "tipo": "Comercial / e-commerce",
+   "estado": "Confirmada",
+   "nota": "Día siguiente a Acción de Gracias (EE. UU.). En Argentina las promociones suelen extenderse todo el fin de semana."
   }
  ],
  "niveles": [

@@ -62,6 +62,7 @@ body { margin: 0; background: #eef2f7; color: var(--color-fg); font-family: var(
 </head>
 <body>
 <div id="dash-root">
+
 <style>
 .mfa { font-family: var(--font-anthropic-sans); color: var(--color-fg); display: flex; flex-direction: column; gap: var(--cds-gap-xl); }
 .mfa h1 { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: var(--cds-font-size-title); margin: 0; }
@@ -107,6 +108,9 @@ body { margin: 0; background: #eef2f7; color: var(--color-fg); font-family: var(
 .mfa .mfa-tablewrap { overflow-x: auto; }
 .mfa .mfa-agenda td, .mfa .mfa-agenda th { text-align: left !important; vertical-align: top; padding: 6px 8px; }
 .mfa .mfa-agenda td { border-radius: 0; border-bottom: 1px solid var(--color-border-line); }
+.mfa .mfa-agenda td:first-child { white-space: normal; }
+.mfa #tabla-contenidos tr.mfa-total td { font-weight: 700; border-top: 1px solid var(--color-border-line); }
+.mfa .mfa-agenda td:nth-child(n+2), .mfa .mfa-agenda th:nth-child(n+2) { white-space: nowrap; width: 1%; }
 .mfa details summary { cursor: pointer; font-size: var(--cds-font-size-body); font-weight: var(--cds-font-weight-medium); }
 .mfa details p, .mfa details li { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); line-height: 1.5; }
 .mfa [data-dash-source-state=refreshing] { opacity: .5; }
@@ -195,12 +199,14 @@ body { margin: 0; background: #eef2f7; color: var(--color-fg); font-family: var(
     <div class="mfa-card mfa-hov" id="cuentas-con-expo" tabindex="0">
       <div class="mfa-kpi-val"><span data-draw="g-con" data-source="grupos" data-field="cantidad" data-where="grupo=con_expo">—</span> cuentas</div>
       <div class="mfa-kpi-label">con expo en 2027</div>
+      <div class="mfa-kpi-foot" data-draw="g-con-off" data-source="grupos" data-where="grupo=con_expo_off"></div>
       <div class="mfa-hint"><b>ver</b></div>
       <div class="mfa-pop"><ul data-draw="g-con-lista" data-source="grupos"></ul></div>
     </div>
     <div class="mfa-card mfa-hov" id="cuentas-sin-expo" tabindex="0">
       <div class="mfa-kpi-val"><span data-draw="g-sin" data-source="grupos" data-field="cantidad" data-where="grupo=sin_expo">—</span> cuentas</div>
       <div class="mfa-kpi-label">sin expo en 2027</div>
+      <div class="mfa-kpi-foot" data-draw="g-sin-off" data-source="grupos" data-where="grupo=sin_expo_off"></div>
       <div class="mfa-hint"><b>ver</b></div>
       <div class="mfa-pop"><ul data-draw="g-sin-lista" data-source="grupos"></ul></div>
     </div>
@@ -219,7 +225,7 @@ body { margin: 0; background: #eef2f7; color: var(--color-fg); font-family: var(
         <button class="mfa-seg" data-modo="demanda" aria-pressed="false">Demanda</button>
       </div>
     </div>
-    <p class="mfa-note">La línea negra marca la campaña (desde un mes antes) y el bloque, los días de evento. El rayado indica acreditación activa. Tocá cada etiqueta de la leyenda para mostrarla u ocultarla. Las franjas y líneas bordó (electorales) y amarillas (comerciales) son fechas de la agenda pública. Tocá un mes para ver su detalle más abajo.</p>
+    <p class="mfa-note">La línea negra marca la campaña (desde dos meses antes) y el bloque, los días de evento. El rayado indica acreditación activa. Tocá cada etiqueta de la leyenda para mostrarla u ocultarla. Las franjas y líneas bordó (electorales) y amarillas (comerciales) son fechas de la agenda pública. Tocá un mes para ver su detalle más abajo.</p>
     <div class="mfa-draw" data-draw="gantt" data-source="eventos demanda ventanas agenda"></div>
   </section>
 
@@ -245,8 +251,8 @@ body { margin: 0; background: #eef2f7; color: var(--color-fg); font-family: var(
   </section>
 
   <section class="mfa-sec" id="agenda">
-    <h2><span class="mfa-num">04</span>Agenda pública, fechas importantes y cruces con campañas</h2>
-    <p class="mfa-note">Fechas electorales en bordó (saturación de medios y pauta), fechas comerciales en amarillo (oportunidad o competencia por atención).</p>
+    <h2><span class="mfa-num">04</span>Agenda pública y comercial</h2>
+    <p class="mfa-note">Fechas electorales en bordó (saturación de medios y pauta). En amarillo, fechas externas que impactan en la estrategia: fechas comerciales, fines de semana largos, vacaciones escolares y exposiciones de otros organizadores. Solo se marcan los fines de semana largos que caen cerca de un evento.</p>
     <div>
       <div class="mfa-tablewrap">
         <table class="mfa-tab mfa-agenda" id="tabla-agenda" data-source="agenda" data-row-key="id">
@@ -256,7 +262,7 @@ body { margin: 0; background: #eef2f7; color: var(--color-fg); font-family: var(
       </div>
       <div id="cruces">
         <h3 class="mfa-h3">Cruces con campañas por cuenta (<span data-draw="k-cruces" data-source="resumen" data-field="cruces" data-row="0">—</span>)</h3>
-        <p class="mfa-note" style="margin-bottom:8px">Impacto alto: fecha electoral durante el evento. Impacto medio: fecha electoral durante la campaña o justo después. Oportunidad: fecha comercial que puede sumar a la campaña.</p>
+        <p class="mfa-note" style="margin-bottom:8px">Impacto alto: fecha electoral durante el evento. Impacto medio: fecha electoral durante la campaña o justo después. A tener en cuenta: fin de semana largo o vacaciones escolares que bajan la atención. Oportunidad: fecha comercial o exposición externa que puede sumar a la campaña.</p>
         <div class="mfa-grid" data-draw="alertas" data-source="alertas"></div>
       </div>
     </div>
@@ -264,9 +270,9 @@ body { margin: 0; background: #eef2f7; color: var(--color-fg); font-family: var(
 
   <details id="criterios">
     <summary>Criterios y supuestos del tablero</summary>
-    <p><b>Campaña:</b> arranca un mes antes del primer día de evento y termina el último día de evento.</p>
-    <p><b>Etapas por mes:</b> mes de evento = Evento; los dos meses siguientes = Post evento; los tres meses previos = Mix convocatoria expositores / visitantes; el resto = Comercialización (de esta edición o de la próxima). Año sin expo, fidelización aplica solo a Automechanika, Intersec y Tecno Fidta (edición 2028). Messe Frankfurt Argentina es institucional, con demanda media todo el año. Acreditación activa convive con la etapa del mes y por ahora aplica solo a Emitex (enero a abril).</p>
-    <p><b>Demanda:</b> Hotelga, Corporativa, CMDC y Expo EFI (solo febrero a abril) se toman tal cual del Excel. Emitex se corrió dos meses para que el pico coincida con abril. Arminera, AOG, BIEL, ExpoFerretera y Salón Moto se estimaron con el mismo patrón del Excel aplicado a su fecha 2027. Automechanika, Intersec y Tecno Fidta quedan en demanda baja. CMDC es provisoria hasta confirmar fecha.</p>
+    <p><b>Campaña:</b> arranca dos meses antes del primer día de evento y termina el último día de evento.</p>
+    <p><b>Etapas por mes:</b> mes de evento = Evento; los dos meses siguientes = Post evento; los tres meses previos = Mix convocatoria expositores / visitantes; antes = Comercialización. Después del post evento la cuenta sigue activa pero queda sin etapa asignada (en blanco) hasta que arranque la comercialización de la próxima edición. Sin expo 2027 aplica solo a Automechanika, Intersec y Tecno Fidta (edición 2028). Messe Frankfurt Argentina es institucional, con demanda media todo el año. Acreditación activa convive con la etapa del mes; por ahora ninguna cuenta tiene acreditación activa.</p>
+    <p><b>Demanda:</b> confirmada para 2027 en todas las cuentas. AOG es estimada, con el mismo patrón de las exposiciones de septiembre. CMDC es provisoria hasta confirmar fecha. Expo EFI se gestiona de febrero a mayo.</p>
     <p><b>Contenidos por nivel de demanda:</b></p>
     <div class="mfa-tablewrap">
       <table class="mfa-tab" id="tabla-niveles" data-source="niveles" data-row-key="demanda">
@@ -275,7 +281,7 @@ body { margin: 0; background: #eef2f7; color: var(--color-fg); font-family: var(
       </table>
     </div>
     <p>En la carga mensual, la demanda alta se calcula con una publicación y una historia por día y el máximo de 5 videos; como es a demanda, puede variar.</p>
-    <p><b>Agenda pública:</b> las elecciones generales son el cuarto domingo de octubre por ley (24/10). PASO a confirmar (el Gobierno impulsa suspenderlas). Travel Sale, campaña electoral, veda y balotaje son estimados.</p>
+    <p><b>Agenda pública:</b> las elecciones generales son el cuarto domingo de octubre por ley (24/10). PASO a confirmar (el Gobierno impulsa suspenderlas). Travel Sale, campaña electoral, veda y balotaje son estimados. Fechas externas: los feriados son los de la Ley 27.399 (los días no laborables turísticos 2027 todavía no se publicaron); vacaciones de invierno, spring break, CyberMonday y Argentina Alimenta están estimados según ediciones anteriores; Black Friday es el día siguiente a Acción de Gracias.</p>
   </details>
 </div>
 
@@ -283,10 +289,10 @@ body { margin: 0; background: #eef2f7; color: var(--color-fg); font-family: var(
 window.MFA = window.MFA || { modo: 'etapa', mes: null };
 window.MFA.MESES = ['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];
 window.MFA.MES_C = ['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
-window.MFA.ETAPAS = ['Comercialización','Mix convocatoria expositores / visitantes','Evento','Post evento','Año sin expo, fidelización','Institucional','A definir (fecha TBC)','OFF'];
+window.MFA.ETAPAS = ['Comercialización','Mix convocatoria expositores / visitantes','Evento','Post evento','Sin expo 2027','Institucional','A definir (fecha TBC)','OFF'];
 window.MFA.colorEtapa = (e) => {
   const c = dash.colors || [];
-  const m = { 'Comercialización': '#008899', 'Mix convocatoria expositores / visitantes': '#962a86', 'Evento': '#db0720', 'Post evento': '#e35a10', 'Año sin expo, fidelización': '#b02c62', 'Institucional': '#183a64', 'A definir (fecha TBC)': '#c6c6c6' };
+  const m = { 'Comercialización': '#008899', 'Mix convocatoria expositores / visitantes': '#962a86', 'Evento': '#db0720', 'Post evento': '#e35a10', 'Sin expo 2027': '#2699d6', 'Institucional': '#183a64', 'OFF': '#d5d8da' };
   return m[e] || 'transparent';
 };
 window.MFA.DEM = { OFF: { l: 'OFF', c: null }, BAJA: { l: 'Baja', c: '#52ae32' }, MEDIA: { l: 'Media', c: '#005ca9' }, ALTA: { l: 'Alta', c: '#db0720' }, PICO: { l: 'Alta · evento', c: '#db0720' } };
@@ -308,28 +314,30 @@ window.MFA.fail = (el, st) => { el.replaceChildren(); const p = document.createE
 <script>
 dash.calc('ventanas', {
   title: 'Ventanas de campaña 2027',
-  description: 'Cada campaña arranca un mes antes del primer día de evento y termina el último día.',
-  inputs: ['eventos'],
-  fn: (eventos) => eventos
-    .filter((e) => e.inicio && String(e.inicio).startsWith('2027'))
+  description: 'Cada campaña arranca dos meses antes del primer día de evento y termina el último día. No incluye cuentas en OFF todo el año.',
+  inputs: ['eventos', 'demanda'],
+  fn: (eventos, demanda) => eventos
+    .filter((e) => e.inicio && String(e.inicio).startsWith('2027') && demanda.some((d) => d.cuenta === e.cuenta && d.demanda !== 'OFF'))
     .map((e) => {
       const inicio = new Date(e.inicio + 'T00:00:00Z');
       const campania = new Date(inicio);
-      campania.setUTCMonth(campania.getUTCMonth() - 1);
+      campania.setUTCMonth(campania.getUTCMonth() - 2);
       return { cuenta: e.cuenta, evento: e.evento, campania_inicio: campania.toISOString().slice(0, 10), evento_inicio: e.inicio, evento_fin: e.fin };
     }),
 });
 
 dash.calc('grupos', {
   title: 'Cuentas con y sin expo en 2027',
-  description: 'Cuentas con exposición en 2027 y cuentas sin expo ese año (edición 2028 o cuenta institucional).',
-  inputs: ['eventos'],
-  fn: (eventos) => {
-    const con = eventos.filter((e) => e.inicio && String(e.inicio).startsWith('2027'));
-    const sin = eventos.filter((e) => e.estado === 'Institucional' || e.estado === 'Próxima edición 2028');
+  description: 'Cuentas con exposición en 2027 y cuentas sin expo ese año (edición 2028 o cuenta institucional). Las cuentas con demanda OFF los 12 meses se cuentan aparte como off.',
+  inputs: ['eventos', 'demanda'],
+  fn: (eventos, demanda) => {
+    const activa = new Set(demanda.filter((d) => d.demanda !== 'OFF').map((d) => d.cuenta));
+    const conT = eventos.filter((e) => e.inicio && String(e.inicio).startsWith('2027'));
+    const sinT = eventos.filter((e) => e.estado === 'Institucional' || e.estado === 'Próxima edición 2028');
+    const row = (grupo, l) => ({ grupo, cantidad: l.length, cuentas: l.map((e) => e.cuenta).join(' | ') });
     return [
-      { grupo: 'con_expo', cantidad: con.length, cuentas: con.map((e) => e.cuenta).join(' | ') },
-      { grupo: 'sin_expo', cantidad: sin.length, cuentas: sin.map((e) => e.cuenta).join(' | ') },
+      row('con_expo', conT.filter((e) => activa.has(e.cuenta))), row('sin_expo', sinT.filter((e) => activa.has(e.cuenta))),
+      row('con_expo_off', conT.filter((e) => !activa.has(e.cuenta))), row('sin_expo_off', sinT.filter((e) => !activa.has(e.cuenta))),
     ];
   },
 });
@@ -356,25 +364,28 @@ dash.calc('carga', {
       }
       const ini = Date.UTC(2027, i, 1), fin = Date.UTC(2027, mes, 0);
       const fechas = agenda.filter((a) => Date.parse(a.inicio) <= fin && Date.parse(a.fin) >= ini).length;
-      return { mes, mes_nombre: nombre, piezas_feed_historias: Math.round(piezas), videos: videos_media + videos_baja, albumes, cuentas_alta: alta, fechas_publicas: fechas };
+      const feed = Math.round(piezas), videos = videos_media + videos_baja;
+      return { mes, mes_nombre: nombre, piezas_feed_historias: feed, videos, albumes, contenidos_total: feed + videos + albumes, cuentas_alta: alta, fechas_publicas: fechas };
     });
   },
 });
 
 dash.calc('alertas', {
   title: 'Cruces campaña / agenda pública',
-  description: 'Fechas públicas que caen dentro de una campaña, durante un evento o hasta 7 días después. Impacto alto: fecha electoral durante el evento; medio: fecha electoral en campaña o justo después; oportunidad: fecha comercial.',
-  inputs: ['ventanas', 'agenda'],
-  fn: (ventanas, agenda) => {
+  description: 'Fechas públicas que caen dentro de una campaña, durante un evento o hasta 7 días después. Impacto alto: fecha electoral durante el evento; medio: fecha electoral en campaña o justo después; a tener en cuenta: feriados largos y vacaciones escolares; oportunidad: fechas comerciales y exposiciones externas. No incluye cuentas en OFF todo el año.',
+  inputs: ['ventanas', 'agenda', 'demanda'],
+  fn: (ventanas, agenda, demanda) => {
     const dia = 864e5, out = [];
-    for (const v of ventanas) {
+    const activa = new Set(demanda.filter((d) => d.demanda !== 'OFF').map((d) => d.cuenta));
+    for (const v of ventanas.filter((w) => activa.has(w.cuenta))) {
       const c0 = Date.parse(v.campania_inicio), e0 = Date.parse(v.evento_inicio), e1 = Date.parse(v.evento_fin);
       for (const p of agenda) {
         const p0 = Date.parse(p.inicio), p1 = Date.parse(p.fin);
         if (p0 <= e1 + 7 * dia && p1 >= c0) {
           const momento = p0 > e1 ? 'después del evento' : p1 >= e0 ? 'durante el evento' : 'durante la campaña';
           const electoral = String(p.tipo).startsWith('Electoral');
-          const impacto = !electoral ? 'Oportunidad' : momento === 'durante el evento' ? 'Alto' : 'Medio';
+          const pausa = /^(Feriado|Vacaciones)/.test(String(p.tipo));
+          const impacto = electoral ? (momento === 'durante el evento' ? 'Alto' : 'Medio') : pausa ? 'A tener en cuenta' : 'Oportunidad';
           out.push({ id: v.cuenta + ' · ' + p.id, cuenta: v.cuenta, evento_inicio: v.evento_inicio, evento_fin: v.evento_fin, fecha_publica: p.nombre, corto: p.corto, tipo: p.tipo, inicio: p.inicio, fin: p.fin, momento, impacto, dias_despues: p0 > e1 ? Math.round((p0 - e1) / dia) : 0 });
         }
       }
@@ -415,6 +426,11 @@ dash.calc('resumen', {
     const g = dash.data('grupos');
     const r = g.status === 'ok' && g.data ? g.data.find((x) => x.grupo === grupo) : null;
     ul.replaceChildren(...(r ? String(r.cuentas).split(' | ') : []).map((c) => { const li = document.createElement('li'); li.textContent = c; return li; }));
+  });
+  dash.draw(name + '-off', (el) => {
+    const g = dash.data('grupos');
+    const r = g.status === 'ok' && g.data ? g.data.find((x) => x.grupo === grupo + '_off') : null;
+    el.textContent = r && r.cantidad ? `${r.cantidad} ${r.cantidad === 1 ? 'cuenta' : 'cuentas'} off: ${String(r.cuentas).split(' | ').join(', ')}` : '';
   });
 });
 
@@ -466,12 +482,19 @@ dash.draw('gantt', (el) => {
     const sw = document.createElement('i'); sw.className = acr ? 'mfa-acr' : 'mfa-sw'; if (!acr) sw.style.background = color; if (border) sw.style.border = '1px solid var(--color-border-line)';
     s.append(sw, document.createTextNode(txt)); leg.appendChild(s);
   };
-  if (modo === 'etapa') M.ETAPAS.forEach((e) => addLeg(M.colorEtapa(e), e, e === 'OFF', e));
-  else ['ALTA', 'MEDIA', 'BAJA'].forEach((d) => addLeg(M.colorDem(d, 65), M.DEM[d].l, false, d)), addLeg(M.colorDem('PICO', 90), 'Alta · mes de evento', false, 'PICO'), addLeg('transparent', 'OFF', true, 'OFF');
-  addLeg(null, 'Acreditación activa', false, 'ACR', true);
+  const legSep = () => { const sp = document.createElement('i'); sp.className = 'mfa-legsep'; leg.appendChild(sp); };
+  const legEt = (e, txt) => addLeg(M.colorEtapa(e), txt || e, e === 'A definir (fecha TBC)', e);
+  if (modo === 'etapa') {
+    legEt('Comercialización'); addLeg(null, 'Acreditación activa', false, 'ACR', true); legEt('Mix convocatoria expositores / visitantes'); legEt('Evento'); legEt('Post evento');
+    legSep();
+    legEt('Institucional'); legEt('Sin expo 2027'); legEt('A definir (fecha TBC)', 'Fecha TBC'); legEt('OFF');
+  } else {
+    ['ALTA', 'MEDIA', 'BAJA'].forEach((d) => addLeg(M.colorDem(d, 65), M.DEM[d].l, false, d)); addLeg(M.colorDem('PICO', 90), 'Alta · mes de evento', false, 'PICO'); addLeg('transparent', 'OFF', true, 'OFF');
+    addLeg(null, 'Acreditación activa', false, 'ACR', true);
+  }
   if (ocultas.size) { const all = document.createElement('button'); all.type = 'button'; all.className = 'mfa-fall'; all.textContent = 'Ver todas'; all.addEventListener('click', () => { ocultas.clear(); dash.draw('gantt'); }); leg.appendChild(all); }
-  const sep = document.createElement('i'); sep.className = 'mfa-legsep'; leg.appendChild(sep);
-  addLeg('#a31834', 'Agenda electoral'); addLeg('#f9b000', 'Agenda comercial');
+  legSep();
+  addLeg('#f9b000', 'Agenda comercial'); addLeg('#a31834', 'Agenda electoral');
 
   const wrap = document.createElement('div'); wrap.className = 'mfa-scroll'; el.appendChild(wrap);
   const W = Math.max(el.clientWidth || 800, 760);
@@ -489,9 +512,16 @@ dash.draw('gantt', (el) => {
     return { a, w, x0: Math.min(Math.max(cx - w / 2, labelW), W - pad - w) };
   }).sort((p, q) => p.x0 - q.x0);
   tmp.remove();
-  const lanes = [];
-  labs.forEach((l) => { let i = lanes.findIndex((end) => end + 6 < l.x0); if (i < 0) { i = lanes.length; lanes.push(0); } lanes[i] = l.x0 + l.w; l.lane = i; });
-  const laneH = 15, top = lanes.length * laneH + 30;
+  // Un bloque de carriles por categoría, en orden fijo
+  const CATS = [['Feriado', 'Fines largos'], ['Vacaciones', 'Vacaciones'], ['', 'Comercial y sector'], ['Electoral', 'Electoral']];
+  const catDe = (t) => { const i = CATS.findIndex(([k]) => k && String(t).startsWith(k)); return i < 0 ? 2 : i; };
+  const catRows = []; let nLanes = 0;
+  CATS.forEach(([, nombre], ci) => {
+    const lanes = [];
+    labs.filter((l) => catDe(l.a.tipo) === ci).forEach((l) => { let i = lanes.findIndex((end) => end + 8 < l.x0); if (i < 0) { i = lanes.length; lanes.push(0); } lanes[i] = l.x0 + l.w; l.lane = nLanes + i; });
+    if (lanes.length) { catRows.push({ nombre, lane: nLanes, tipo: ci === 3 ? 'Electoral' : 'Comercial' }); nLanes += lanes.length; }
+  });
+  const laneH = 15, top = nLanes * laneH + 30;
   const H = top + eventos.length * rowH + 6;
   svg.attr('height', H).attr('viewBox', `0 0 ${W} ${H}`);
   const pat = svg.append('defs').append('pattern').attr('id', 'mfa-acr-pat').attr('patternUnits', 'userSpaceOnUse').attr('width', 6).attr('height', 6).attr('patternTransform', 'rotate(45)');
@@ -528,15 +558,14 @@ dash.draw('gantt', (el) => {
     .style('fill', (c) => !c.d ? 'transparent' : modo === 'etapa' ? M.colorEtapa(c.d.etapa) : M.colorDem(c.d.demanda, c.d.demanda === 'PICO' ? 90 : 65))
     .style('fill-opacity', (c) => (c.d && ocultas.has(modo === 'etapa' ? c.d.etapa : c.d.demanda) ? 0.07 : modo === 'etapa' && c.d && c.d.demanda !== 'OFF' ? 0.85 : 1))
     .style('stroke-opacity', (c) => (c.d && ocultas.has(modo === 'etapa' ? c.d.etapa : c.d.demanda) ? 0.3 : 1))
-    .style('stroke', (c) => (!c.d || c.d.demanda === 'OFF' ? 'var(--color-border-line)' : 'none'));
+    .style('stroke', (c) => (modo === 'etapa' ? 'none' : !c.d || c.d.demanda === 'OFF' ? 'var(--color-border-line)' : 'none'));
   rows.selectAll('rect.acr').data((e) => d3.range(12).map((i) => ({ i, d: dem.get(e.cuenta + '|' + (i + 1)) })).filter((c) => c.d && c.d.acreditacion_activa === 'Sí' && !ocultas.has('ACR'))).join('rect').attr('class', 'acr')
     .attr('x', (c) => meses[c.i].x0 + 1).attr('y', 2).attr('width', (c) => meses[c.i].x1 - meses[c.i].x0 - 2).attr('height', rowH - 4).attr('rx', 3)
     .attr('fill', 'url(#mfa-acr-pat)').style('pointer-events', 'none');
   bind(cells, (ev, c) => {
     if (!c.d) return;
     show(ev, `${c.e.cuenta} · ${M.MESES[c.i]}`, [
-      `Etapa: ${c.d.etapa}`, c.d.acreditacion_activa === 'Sí' ? 'Acreditación activa' : '', `Demanda: ${M.DEM[c.d.demanda] ? M.DEM[c.d.demanda].l : c.d.demanda}`,
-      `Origen: ${c.d.origen}`,
+      c.d.etapa && c.d.etapa !== 'Institucional' ? `Etapa: ${c.d.etapa}` : '', c.d.acreditacion_activa === 'Sí' ? 'Acreditación activa' : '', `Demanda: ${M.DEM[c.d.demanda] ? M.DEM[c.d.demanda].l : c.d.demanda}`,
     ]);
   });
 
@@ -546,9 +575,13 @@ dash.draw('gantt', (el) => {
     const x0 = x(Date.parse(a.inicio)), x1 = x(Date.parse(a.fin) + 864e5), col = M.colorAgenda(a.tipo);
     const g = ag.append('g');
     if (x1 - x0 > 6) g.append('rect').attr('x', x0).attr('y', top - 2).attr('width', x1 - x0).attr('height', eventos.length * rowH + 4).style('fill', col).attr('fill-opacity', 0.14).style('stroke', col).attr('stroke-opacity', 0.5).attr('stroke-dasharray', '3 3');
-    else g.append('line').attr('x1', (x0 + x1) / 2).attr('x2', (x0 + x1) / 2).attr('y1', top - 2).attr('y2', top + eventos.length * rowH + 2).style('stroke', col).attr('stroke-width', 2).attr('stroke-dasharray', a.estado === 'Confirmada por ley' ? null : '4 3');
+    else g.append('line').attr('x1', (x0 + x1) / 2).attr('x2', (x0 + x1) / 2).attr('y1', top - 2).attr('y2', top + eventos.length * rowH + 2).style('stroke', col).attr('stroke-width', 2).attr('stroke-dasharray', String(a.estado).startsWith('Confirmada') ? null : '4 3');
     g.style('pointer-events', 'none');
   });
+  svg.append('g').selectAll('text').data(catRows).join('text').attr('x', 0).attr('y', (c) => 11 + c.lane * laneH).attr('font-size', 10.5)
+    .style('fill', 'var(--color-fg-muted)').text((c) => c.nombre);
+  svg.append('g').selectAll('line').data(catRows.slice(1)).join('line').attr('x1', 0).attr('x2', W - pad)
+    .attr('y1', (c) => c.lane * laneH).attr('y2', (c) => c.lane * laneH).style('stroke', 'var(--color-border-line)').attr('stroke-opacity', 0.6);
   const lg = svg.append('g').selectAll('g').data(labs).join('g').style('cursor', 'default');
   lg.append('text').attr('x', (l) => l.x0).attr('y', (l) => 11 + l.lane * laneH).attr('font-size', 11).attr('font-weight', 600)
     .style('fill', (l) => M.colorAgenda(l.a.tipo)).text((l) => l.a.corto);
@@ -569,7 +602,7 @@ dash.draw('gantt', (el) => {
   bind(hit, (ev, e) => { const v = ventanas.get(e.cuenta); show(ev, e.evento, [`Evento: ${M.fRango(e.inicio, e.fin)} · ${e.sede}`, `Campaña: ${M.fRango(v.campania_inicio, e.fin)}`, e.nota]); });
 
   // Cuentas sin evento en 2027
-  rows.filter((e) => !ventanas.has(e.cuenta) && e.estado !== 'Institucional').append('text')
+  rows.filter((e) => !ventanas.has(e.cuenta) && e.estado !== 'Institucional' && !String(e.inicio).startsWith('2027')).append('text')
     .attr('x', W - pad - 4).attr('y', rowH / 2 + 4).attr('text-anchor', 'end').attr('font-size', 10.5)
     .style('fill', 'var(--color-fg)').style('stroke', 'var(--color-bg)').attr('stroke-width', 3).attr('paint-order', 'stroke')
     .text((e) => (e.inicio ? `${e.estado}: ${M.fRango(e.inicio, e.fin)} 2028` : e.estado));
@@ -618,8 +651,9 @@ dash.draw('contenidos', (el) => {
   M.MES_C.forEach((m, i) => { const h = document.createElement('th'); h.textContent = m; h.style.cursor = 'pointer'; if (i + 1 === mesSel) h.style.color = 'var(--color-fg)'; h.addEventListener('click', () => M.setMes(i + 1)); th.appendChild(h); });
   const tb = t.createTBody();
   const sem = (v) => (v >= 5 ? '#db0720' : v >= 3 ? '#f9b000' : '#52ae32');
-  [['piezas_feed_historias', 'Contenidos totales (feed + historias)'], ['videos', 'Videos'], ['albumes', 'Álbumes informativos / carruseles'], ['cuentas_alta', 'Cuentas en alta', true]].forEach(([f, lab, dot]) => {
-    const r = tb.insertRow(); const c0 = r.insertCell(); c0.textContent = lab; c0.style.fontWeight = 600;
+  [['piezas_feed_historias', 'Feed más historias'], ['videos', 'Videos'], ['albumes', 'Álbumes informativos / carruseles'], ['contenidos_total', 'Total contenidos', false, true], ['cuentas_alta', 'Cuentas en alta', true]].forEach(([f, lab, dot, total]) => {
+    const r = tb.insertRow(); const c0 = r.insertCell(); c0.textContent = lab; c0.style.fontWeight = total ? 700 : 600;
+    if (total) r.classList.add('mfa-total');
     carga.forEach((row) => {
       const c = r.insertCell();
       if (dot) { const d = document.createElement('i'); d.className = 'mfa-dot'; d.style.background = sem(+row[f]); c.appendChild(d); }
@@ -667,8 +701,8 @@ dash.draw('detalle', (el) => {
       else if (e0 >= ini) { const pill = document.createElement('span'); pill.className = 'mfa-pill mfa-pill-ev'; pill.textContent = dias > 0 ? `Evento este mes · faltan ${dias} días` : 'Evento este mes'; card.appendChild(pill); }
       else if (e1 >= ini) { const pill = document.createElement('span'); pill.className = 'mfa-pill mfa-pill-ev'; pill.textContent = 'Evento este mes'; card.appendChild(pill); }
     }
-    const chip = document.createElement('span'); chip.className = 'mfa-chip'; const sw = document.createElement('i'); sw.className = 'mfa-sw'; sw.style.background = M.colorEtapa(d.etapa); if (d.etapa === 'OFF') sw.style.border = '1px solid var(--color-border-line)';
-    const et = document.createElement('span'); et.textContent = d.etapa; et.dataset.source = 'demanda'; et.dataset.field = 'etapa'; et.dataset.where = card.dataset.where; chip.append(sw, et); card.appendChild(chip);
+    const chip = document.createElement('span'); chip.className = 'mfa-chip'; const sw = document.createElement('i'); sw.className = 'mfa-sw'; sw.style.background = M.colorEtapa(d.etapa); if (d.etapa === 'A definir (fecha TBC)') sw.style.border = '1px solid var(--color-border-line)';
+    const et = document.createElement('span'); et.textContent = d.etapa; et.dataset.source = 'demanda'; et.dataset.field = 'etapa'; et.dataset.where = card.dataset.where; chip.append(sw, et); if (d.etapa) card.appendChild(chip);
     if (d.acreditacion_activa === 'Sí') { const ac = document.createElement('span'); ac.className = 'mfa-chip'; const asw = document.createElement('i'); asw.className = 'mfa-acr'; const at = document.createElement('span'); at.textContent = 'Acreditación activa'; at.dataset.source = 'demanda'; at.dataset.field = 'acreditacion_activa'; at.dataset.where = card.dataset.where; ac.append(asw, at); card.appendChild(ac); }
     const dl = document.createElement('div'); const dv = document.createElement('b'); dv.textContent = d.demanda === 'OFF' ? 'OFF' : `Demanda ${M.DEM[d.demanda].l.toLowerCase()}`; dv.dataset.source = 'demanda'; dv.dataset.field = 'demanda'; dv.dataset.where = card.dataset.where; dl.appendChild(dv);
     card.appendChild(dl);
@@ -702,10 +736,10 @@ dash.draw('alertas', (el) => {
   if (A.status !== 'ok' || !A.data) { el.replaceChildren(); return; }
   const M = window.MFA;
   if (!A.data.length) { const p = document.createElement('p'); p.className = 'mfa-note'; p.textContent = 'Sin cruces.'; el.replaceChildren(p); return; }
-  const rank = { Alto: 0, Medio: 1, Oportunidad: 2 };
-  const col = { Alto: '#db0720', Medio: '#f9b000', Oportunidad: '#52ae32' };
+  const rank = { Alto: 0, Medio: 1, 'A tener en cuenta': 2, Oportunidad: 3 };
+  const col = { Alto: '#db0720', Medio: '#f9b000', 'A tener en cuenta': '#2699d6', Oportunidad: '#52ae32' };
   const porCuenta = d3.groups(A.data, (a) => a.cuenta).map(([cuenta, items]) => ({ cuenta, items: items.sort((x, y) => Date.parse(x.inicio) - Date.parse(y.inicio)), nivel: items.reduce((m, a) => (rank[a.impacto] < rank[m] ? a.impacto : m), 'Oportunidad') }))
-    .sort((x, y) => rank[x.nivel] - rank[y.nivel] || Date.parse(x.items[0].evento_inicio) - Date.parse(y.items[0].evento_inicio));
+    .sort((x, y) => Date.parse(x.items[0].inicio) - Date.parse(y.items[0].inicio) || Date.parse(x.items[0].evento_inicio) - Date.parse(y.items[0].evento_inicio));
   el.replaceChildren(...porCuenta.map((g) => {
     const card = document.createElement('div'); card.className = 'mfa-card mfa-acc'; card.style.borderLeft = `4px solid ${col[g.nivel]}`;
     card.dataset.source = 'alertas';
@@ -713,7 +747,7 @@ dash.draw('alertas', (el) => {
     const sub = document.createElement('div'); sub.className = 'mfa-m'; sub.textContent = `Evento ${M.fRango(g.items[0].evento_inicio, g.items[0].evento_fin)}`; card.appendChild(sub);
     const badge = document.createElement('span'); badge.className = 'mfa-risk'; badge.style.alignSelf = 'flex-start';
     badge.style.background = `color-mix(in srgb, ${col[g.nivel]} 22%, transparent)`; badge.style.border = `1px solid ${col[g.nivel]}`;
-    badge.textContent = g.nivel === 'Oportunidad' ? 'Oportunidad' : `Impacto ${g.nivel.toLowerCase()}`; card.appendChild(badge);
+    badge.textContent = g.nivel === 'Alto' || g.nivel === 'Medio' ? `Impacto ${g.nivel.toLowerCase()}` : g.nivel; card.appendChild(badge);
     g.items.forEach((a) => {
       const row = document.createElement('div'); row.className = 'mfa-cruce'; row.dataset.source = 'alertas'; row.dataset.where = `id=${M.enc(a.id)}`;
       const dot = document.createElement('i'); dot.className = 'mfa-dot'; dot.style.background = col[a.impacto]; dot.style.flex = 'none';
@@ -737,7 +771,7 @@ dash.draw('niveles-filas', (tb) => {
 });
 </script>
 
-<p class="mfa-footer">Planificación de contenidos 2027 · Messe Frankfurt Argentina · Actualizado: 11/11/2026</p>
+<p class="mfa-footer">Planificación de contenidos 2027 · Messe Frankfurt Argentina · Actualizado: 25/11/2026</p>
 </div>
 <script>dash._start();</script>
 </body>
