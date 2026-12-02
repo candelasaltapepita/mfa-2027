@@ -1,4 +1,4 @@
-// Datos del tablero. Actualizado: 25/11/2026
+// Datos del tablero. Actualizado: 02/12/2026
 window.DATA = {
  "eventos": [
   {
@@ -426,7 +426,7 @@ window.DATA = {
    "mes": "1",
    "demanda": "BAJA",
    "etapa": "Comercialización",
-   "acreditacion_activa": "No",
+   "acreditacion_activa": "Sí",
    "origen": "Excel Demandas 2027 (confirmado)"
   },
   {
@@ -434,7 +434,7 @@ window.DATA = {
    "mes": "2",
    "demanda": "MEDIA",
    "etapa": "Mix convocatoria expositores / visitantes",
-   "acreditacion_activa": "No",
+   "acreditacion_activa": "Sí",
    "origen": "Excel Demandas 2027 (confirmado)"
   },
   {
@@ -442,7 +442,7 @@ window.DATA = {
    "mes": "3",
    "demanda": "ALTA",
    "etapa": "Mix convocatoria expositores / visitantes",
-   "acreditacion_activa": "No",
+   "acreditacion_activa": "Sí",
    "origen": "Excel Demandas 2027 (confirmado)"
   },
   {
@@ -450,7 +450,7 @@ window.DATA = {
    "mes": "4",
    "demanda": "ALTA",
    "etapa": "Mix convocatoria expositores / visitantes",
-   "acreditacion_activa": "No",
+   "acreditacion_activa": "Sí",
    "origen": "Excel Demandas 2027 (confirmado)"
   },
   {
@@ -458,7 +458,7 @@ window.DATA = {
    "mes": "5",
    "demanda": "PICO",
    "etapa": "Evento",
-   "acreditacion_activa": "No",
+   "acreditacion_activa": "Sí",
    "origen": "Excel Demandas 2027 (confirmado)"
   },
   {
@@ -713,7 +713,7 @@ window.DATA = {
    "cuenta": "BIEL Light + Building",
    "mes": "1",
    "demanda": "OFF",
-   "etapa": "OFF",
+   "etapa": "Comercialización",
    "acreditacion_activa": "No",
    "origen": "Excel Demandas 2027 (confirmado)"
   },
@@ -809,7 +809,7 @@ window.DATA = {
    "cuenta": "ExpoFerretera",
    "mes": "1",
    "demanda": "OFF",
-   "etapa": "OFF",
+   "etapa": "Comercialización",
    "acreditacion_activa": "No",
    "origen": "Excel Demandas 2027 (confirmado)"
   },
