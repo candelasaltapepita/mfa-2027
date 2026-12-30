@@ -1424,16 +1424,6 @@ window.DATA = {
    "nota": "Estimadas a partir de 2026 (20 al 31 de julio en CABA y PBA). El calendario escolar 2027 todavía no está publicado."
   },
   {
-   "id": "paso",
-   "nombre": "PASO (si se realizan)",
-   "corto": "PASO",
-   "inicio": "2027-08-08",
-   "fin": "2027-08-08",
-   "tipo": "Electoral",
-   "estado": "A confirmar",
-   "nota": "Segundo domingo de agosto. El Gobierno impulsa suspenderlas; sin PASO, agosto igual es el mes de inscripción de alianzas y candidaturas."
-  },
-  {
    "id": "sanmartin",
    "nombre": "Finde largo de San Martín",
    "corto": "San Martín",
