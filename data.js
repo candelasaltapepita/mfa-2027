@@ -616,8 +616,8 @@ window.DATA = {
   {
    "cuenta": "AOG",
    "mes": "1",
-   "demanda": "BAJA",
-   "etapa": "Comercialización",
+   "demanda": "OFF",
+   "etapa": "OFF",
    "acreditacion_activa": "No",
    "origen": "Estimado (no figura en el Excel 2027)"
   },
