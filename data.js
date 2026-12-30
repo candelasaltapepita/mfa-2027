@@ -1,4 +1,4 @@
-// Datos del tablero. Actualizado: 02/12/2026
+// Datos del tablero. Actualizado: 30/12/2026
 window.DATA = {
  "eventos": [
   {
@@ -234,7 +234,7 @@ window.DATA = {
    "mes": "1",
    "demanda": "BAJA",
    "etapa": "Mix convocatoria expositores / visitantes",
-   "acreditacion_activa": "No",
+   "acreditacion_activa": "Sí",
    "origen": "Excel Demandas 2027 (confirmado)"
   },
   {
@@ -242,7 +242,7 @@ window.DATA = {
    "mes": "2",
    "demanda": "MEDIA",
    "etapa": "Mix convocatoria expositores / visitantes",
-   "acreditacion_activa": "No",
+   "acreditacion_activa": "Sí",
    "origen": "Excel Demandas 2027 (confirmado)"
   },
   {
@@ -250,7 +250,7 @@ window.DATA = {
    "mes": "3",
    "demanda": "ALTA",
    "etapa": "Mix convocatoria expositores / visitantes",
-   "acreditacion_activa": "No",
+   "acreditacion_activa": "Sí",
    "origen": "Excel Demandas 2027 (confirmado)"
   },
   {
@@ -258,7 +258,7 @@ window.DATA = {
    "mes": "4",
    "demanda": "PICO",
    "etapa": "Evento",
-   "acreditacion_activa": "No",
+   "acreditacion_activa": "Sí",
    "origen": "Excel Demandas 2027 (confirmado)"
   },
   {
